@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <title>Aetheris (AETF) | Diversified Token Pool on Algorand</title>
-    <meta name="description" content="Aetheris is a diversified token pool on Algorand. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM, Pact, and Tinyman. Pool-implied marks and reserves are visible on-chain. Not a registered security.">
+    <meta name="description" content="Aetheris is a diversified token pool on Algorand. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman. Pool-implied marks and reserves are visible on-chain. Not a registered security.">
     <meta property="og:title" content="Aetheris ($AETF)">
-    <meta property="og:description" content="Diversified token pool on Algorand. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM, Pact, and Tinyman.">
+    <meta property="og:description" content="Diversified token pool on Algorand. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@AetherisETF">
@@ -319,7 +319,7 @@
         /* HOG liquidity */
         .hog-live-grid {
             display: grid;
-            grid-template-columns: 1.1fr repeat(3, 1fr);
+            grid-template-columns: 1.1fr repeat(2, 1fr);
             gap: 16px;
             margin-bottom: 32px;
         }
@@ -480,6 +480,7 @@
             .hog-venue-name { font-size: 13px; line-height: 1.25; }
             .hog-venue-amt { font-size: 18px; }
             .hog-venue-share { font-size: 12px; line-height: 1.3; }
+            .hog-venue:last-child { grid-column: 1 / -1; }
             .hog-venue.hog-venue-lead {
                 grid-column: 1 / -1;
                 padding: 20px 16px;
@@ -562,10 +563,9 @@
             <img src="img/aetf_logo.png" alt="AETF" class="hero-logo">
             <div class="hero-badge"><span class="dot"></span> Live on Algorand</div>
             <h1><span>Diversified Token&nbsp;Pool</span><br>on Algorand</h1>
-            <p>One token. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM, Pact, and Tinyman, with pool balances and a pool-implied dollar mark visible on-chain.</p>
+            <p>One token. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman, with pool balances and a pool-implied dollar mark visible on-chain.</p>
             <div class="hero-buttons">
                 <a href="https://app.liquihog.com/asset/3581842047" target="_blank" class="btn-primary" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);display:inline-flex;align-items:center;gap:8px;"><img src="img/hog.png" alt="" style="width:20px;height:20px;border-radius:4px;">Buy on LiquiHog</a>
-                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" class="btn-primary" style="background:linear-gradient(135deg,#2563eb,#3b82f6);color:white;display:inline-flex;align-items:center;gap:8px;"><img src="img/pact.png" alt="" style="width:20px;height:20px;border-radius:4px;background:#fff;padding:1px;box-sizing:border-box;">Buy on Pact</a>
                 <a href="https://app.tinyman.org/analytics/assets/detail/3581842047" target="_blank" class="btn-primary tinyman" style="display:inline-flex;align-items:center;gap:8px;"><img src="img/tinyman.png" alt="" style="width:20px;height:20px;border-radius:4px;">Buy on Tinyman</a>
                 <a href="#basket" class="btn-secondary">Learn More</a>
             </div>
@@ -587,11 +587,11 @@
         </div>
         <div class="stat">
             <div class="stat-value loading" id="statNav">...</div>
-            <div class="stat-label">AETF/USDC pool mark</div>
+            <div class="stat-label">AETF/USDC pool mark (thin USDC pools)</div>
         </div>
         <div class="stat">
             <div class="stat-value loading" id="statHolders">...</div>
-            <div class="stat-label">External holders</div>
+            <div class="stat-label">External wallets holding AETF (any balance)</div>
         </div>
     </div>
 
@@ -599,7 +599,7 @@
         <div class="section-inner" style="text-align:center;">
             <div class="section-label">Basket Composition</div>
             <div class="section-title">Three Markets. One Token.</div>
-            <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM, Pact, and Tinyman. The displayed composition is pool-implied and updates from on-chain data.</div>
+            <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman. The displayed composition is pool-implied and updates from on-chain data.</div>
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live pool-implied composition</div>
             <div class="donut-wrapper">
                 <div class="donut-container">
@@ -615,7 +615,7 @@
                     <img src="img/usdc.png" alt="USDC" class="basket-logo">
                     <div class="basket-name">USDC</div>
                     <div class="basket-pct" id="pct-usdc">...</div>
-                    <div class="basket-desc">Dollar-denominated trading counterparty and primary price anchor. Pools on LiquiHog STAMM, Pact, and Tinyman.</div>
+                    <div class="basket-desc">Dollar-denominated trading counterparty and the reference for the pool mark. The USDC pools are currently very shallow, so the mark can move on small trades. Pools on LiquiHog STAMM and Tinyman.</div>
                 </div>
                 <div class="basket-card" data-asset="fusdc">
                     <img src="img/fusdc.png" alt="fUSDC" class="basket-logo">
@@ -627,7 +627,7 @@
                     <img src="img/hog.png" alt="HOG" class="basket-logo">
                     <div class="basket-name">HOG</div>
                     <div class="basket-pct" id="pct-hog">...</div>
-                    <div class="basket-desc">Algorand DeFi exposure through public AETF/HOG markets on LiquiHog STAMM, Pact, and Tinyman.</div>
+                    <div class="basket-desc">Algorand DeFi exposure through public AETF/HOG markets on LiquiHog STAMM and Tinyman.</div>
                 </div>
             </div>
         </div>
@@ -640,9 +640,9 @@
                 <div class="section-title">The stable side of HOG liquidity</div>
                 <div class="section-desc" style="margin-left:auto;margin-right:auto;">
                     <p>HOG is LiquiHog's liquidity token. AETF steadies HOG's own market: our pools buy HOG when it dips and sell into rises, building our HOG position over time.</p>
-                    <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pools on LiquiHog STAMM, Pact, and Tinyman do this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
+                    <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pools on LiquiHog STAMM and Tinyman do this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
                 </div>
-                <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the three AETF/HOG pools</div>
+                <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the AETF/HOG pools</div>
             </div>
             <div class="hog-live-grid">
                 <div class="hog-stat">
@@ -655,12 +655,6 @@
                     <div class="hog-venue-name">LiquiHog STAMM</div>
                     <div class="hog-venue-amt loading" id="hogVenueStamm">--</div>
                     <div class="hog-venue-share" id="hogShareStamm"></div>
-                </div>
-                <div class="hog-venue">
-                    <img src="img/pact.png" alt="">
-                    <div class="hog-venue-name">Pact</div>
-                    <div class="hog-venue-amt loading" id="hogVenuePact">--</div>
-                    <div class="hog-venue-share" id="hogSharePact"></div>
                 </div>
                 <div class="hog-venue">
                     <img src="img/tinyman.png" alt="">
@@ -718,7 +712,7 @@
                 <div class="feature">
                     <div class="feature-icon">📊</div>
                     <h3>Multi-market basket</h3>
-                    <p>USDC, fUSDC, and HOG are connected through public AETF liquidity markets on LiquiHog STAMM, Pact, and Tinyman. Actual weights can drift.</p>
+                    <p>USDC, fUSDC, and HOG are connected through public AETF liquidity markets on LiquiHog STAMM and Tinyman. Actual weights can drift.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🤖</div>
@@ -728,7 +722,7 @@
                 <div class="feature">
                     <div class="feature-icon">💧</div>
                     <h3>Multiple exit routes</h3>
-                    <p>Nine public pools provide trading routes, but execution depends on depth, fees, market conditions, and slippage.</p>
+                    <p>Public pools on LiquiHog STAMM and Tinyman provide trading routes. Depth is concentrated in the fUSDC and HOG pools, and the USDC pools are very shallow, so execution depends on depth, fees, market conditions, and slippage.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🏛️</div>
@@ -751,11 +745,11 @@
                 </div>
                 <div class="step">
                     <h3>Go to a DEX</h3>
-                    <p>Visit <a href="https://app.liquihog.com/asset/3581842047" target="_blank" style="color:var(--accent)">LiquiHog</a>, <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" style="color:var(--accent)">Pact</a>, or <a href="https://app.tinyman.org/analytics/assets/detail/3581842047" target="_blank" style="color:var(--accent)">Tinyman</a> and connect your wallet. Search for AETF (ASA <span style="white-space:nowrap">358&#8203;184&#8203;2047</span>).</p>
+                    <p>Visit <a href="https://app.liquihog.com/asset/3581842047" target="_blank" style="color:var(--accent)">LiquiHog</a> or <a href="https://app.tinyman.org/analytics/assets/detail/3581842047" target="_blank" style="color:var(--accent)">Tinyman</a> and connect your wallet. Search for AETF (ASA <span style="white-space:nowrap">358&#8203;184&#8203;2047</span>).</p>
                 </div>
                 <div class="step">
                     <h3>Swap for $AETF</h3>
-                    <p>Swap through a public route after reviewing the live price, pool depth, fees, and slippage. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
+                    <p>Swap through a public route after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.30% per swap on Tinyman and on the main LiquiHog STAMM tier (STAMM also has other fee tiers, and apps or routers can add their own fees). AETF is not directly redeemable from a protocol vault at a fixed price.</p>
                 </div>
             </div>
         </div>
@@ -1165,8 +1159,7 @@
                     : '';
             }
             setVenue('hogVenueTinyman', 'hogShareTinyman', live.tinyman, live.total);
-            setVenue('hogVenuePact', 'hogSharePact', live.pact, live.total);
-            setVenue('hogVenueStamm', 'hogShareStamm', live.stamm, live.total);
+                        setVenue('hogVenueStamm', 'hogShareStamm', live.stamm, live.total);
 
             if (hogChart && hogHistoryPayload && live.hogUsd != null) {
                 const daily = upsertToday(hogHistoryPayload.daily.slice(), live);
