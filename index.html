@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
-    <title>Aetheris (AETF) | Diversified Token Pool on Algorand</title>
-    <meta name="description" content="Aetheris is a diversified token pool on Algorand. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman. Pool-implied marks and reserves are visible on-chain. Not a registered security.">
+    <title>Aetheris (AETF) | On-Chain Token Pool on Algorand</title>
+    <meta name="description" content="Aetheris is an on-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact. Pool-implied marks and reserves are visible on-chain. Not a registered security.">
     <meta property="og:title" content="Aetheris ($AETF)">
-    <meta property="og:description" content="Diversified token pool on Algorand. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman.">
+    <meta property="og:description" content="On-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@AetherisETF">
@@ -15,7 +15,8 @@
     <meta property="og:image" content="https://aetherisetf.com/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:url" content="https://aetherisetf.com">
+    <meta property="og:url" content="https://aetherisetf.com/">
+    <link rel="canonical" href="https://aetherisetf.com/">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -27,7 +28,7 @@
             --border: #1e2d4a;
             --text: #f0f4ff;
             --text2: #8899bb;
-            --text3: #556688;
+            --text3: #7f90b0;
             --accent: #d4a843;
             --accent2: #f0d078;
             --green: #34d399;
@@ -65,15 +66,15 @@
             display: inline-flex; align-items: center; gap: 6px;
         }
         .nav-cta img { width: 18px; height: 18px; border-radius: 4px; }
-        .nav-cta.tinyman { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--bg); }
+        .nav-cta.legacybtn { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: var(--bg); }
         .nav-cta.liquihog { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; }
         .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
-        .nav-cta.liquihog {
+        .nav-cta.liquihog, .nav-buttons .nav-cta.legacybtn {
             position: relative;
             isolation: isolate;
             box-shadow: 0 0 10px rgba(212,168,67,0.4), 0 0 22px rgba(245,215,138,0.18);
         }
-        .nav-cta.liquihog:hover {
+        .nav-cta.liquihog:hover, .nav-buttons .nav-cta.legacybtn:hover {
             box-shadow: 0 4px 20px rgba(0,0,0,0.25), 0 0 14px rgba(212,168,67,0.55), 0 0 28px rgba(245,215,138,0.22);
         }
         .nav-buttons { display: flex; gap: 8px; }
@@ -143,7 +144,7 @@
             color: #fff;
             box-shadow: 0 0 10px rgba(212,168,67,0.4), 0 0 22px rgba(245,215,138,0.18);
         }
-        .hero-buttons .btn-primary.tinyman {
+        .hero-buttons .btn-primary.legacybtn {
             background: linear-gradient(135deg, #b8892e, #d4a843);
             color: #fff;
             text-shadow: 0 1px 2px rgba(0,0,0,0.45);
@@ -153,7 +154,7 @@
             box-shadow: 0 0 10px rgba(212,168,67,0.4), 0 0 22px rgba(245,215,138,0.18);
         }
         .hero-buttons .btn-primary::before,
-        .nav-cta.liquihog::before {
+        .nav-cta.liquihog::before, .nav-buttons .nav-cta.legacybtn::before {
             content: '';
             position: absolute;
             inset: -2px;
@@ -169,14 +170,14 @@
             mask-composite: exclude;
         }
         .hero-buttons .btn-primary::before { border-radius: 12px; }
-        .nav-cta.liquihog::before { border-radius: 10px; }
+        .nav-cta.liquihog::before, .nav-buttons .nav-cta.legacybtn::before { border-radius: 10px; }
         @keyframes gold-shimmer {
             0% { background-position: 0% 50%; }
             100% { background-position: 200% 50%; }
         }
         @media (prefers-reduced-motion: reduce) {
             .hero-buttons .btn-primary::before,
-            .nav-cta.liquihog::before {
+            .nav-cta.liquihog::before, .nav-buttons .nav-cta.legacybtn::before {
                 animation: none;
                 background: linear-gradient(135deg, #d4a843, #f5d78a, #d4a843);
                 background-size: auto;
@@ -209,28 +210,29 @@
             display: inline-block; font-size: 13px; font-weight: 600; color: var(--accent);
             text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
         }
+        h2.section-title { margin-top: 0; }
         .section-title { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
         .section-desc { font-size: 18px; color: var(--text2); max-width: 600px; line-height: 1.6; margin-bottom: 48px; }
 
-        /* Basket */
-        .basket-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .basket-card {
+        /* Pool composition */
+        .poolmix-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .poolmix-card {
             background: #1a2540; border: 1px solid var(--border); border-radius: 16px;
             padding: 28px 20px; text-align: center; transition: all 0.3s;
         }
-        .basket-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
-        .basket-icon {
+        .poolmix-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+        .poolmix-icon {
             width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 16px;
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px; color: white;
         }
-        .basket-logo {
+        .poolmix-logo {
             width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px;
             object-fit: cover;
         }
-        .basket-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
-        .basket-pct { font-size: 28px; font-weight: 800; color: var(--accent); margin: 8px 0; }
-        .basket-desc { font-size: 13px; color: var(--text2); line-height: 1.4; }
+        .poolmix-name { font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+        .poolmix-pct { font-size: 28px; font-weight: 800; color: var(--accent); margin: 8px 0; }
+        .poolmix-desc { font-size: 13px; color: var(--text2); line-height: 1.4; }
 
         /* Features */
         .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -266,6 +268,8 @@
         }
         footer a { color: var(--text2); text-decoration: none; }
         footer a:hover { color: var(--accent); }
+        .footer-trust { margin-top: 4px; }
+        .footer-trust a { color: var(--text3); }
         .footer-links { display: flex; gap: 24px; justify-content: center; margin-bottom: 16px; }
 
         /* Live Price Bar */
@@ -310,8 +314,8 @@
         }
         .donut-segment { transition: stroke-dasharray 0.8s ease, stroke-dashoffset 0.8s ease, opacity 0.3s ease; cursor: pointer; }
         .donut-segment:hover, .donut-segment.active { filter: brightness(1.3); transform-origin: center; }
-        .basket-card { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
-        .basket-card.highlight { border-color: var(--accent) !important; box-shadow: 0 0 20px rgba(212,168,67,0.3); }
+        .poolmix-card { transition: border-color 0.3s ease, box-shadow 0.3s ease; }
+        .poolmix-card.highlight { border-color: var(--accent) !important; box-shadow: 0 0 20px rgba(212,168,67,0.3); }
         .donut-legend { display: none; }
         .data-error { font-size: 12px; color: var(--text3); text-align: center; margin-top: 8px; font-style: italic; }
 
@@ -319,7 +323,7 @@
         /* HOG liquidity */
         .hog-live-grid {
             display: grid;
-            grid-template-columns: 1.1fr repeat(2, 1fr);
+            grid-template-columns: 1.1fr 1fr;
             gap: 16px;
             margin-bottom: 32px;
         }
@@ -450,10 +454,10 @@
             .donut-legend-item { font-size: 12px; gap: 6px; }
             .section-title { font-size: 28px; flex-wrap: wrap; }
             .section-desc { font-size: 16px; }
-            .basket-grid { grid-template-columns: repeat(2, 1fr); }
-            .basket-grid .basket-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
-            .basket-card { border-color: var(--accent); }
-            .basket-pct { font-size: 22px; }
+            .poolmix-grid { grid-template-columns: repeat(2, 1fr); }
+            .poolmix-grid .poolmix-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 8px); }
+            .poolmix-card { border-color: var(--accent); }
+            .poolmix-pct { font-size: 22px; }
             .features-grid, .steps { grid-template-columns: 1fr; }
             .feature, .step { border-color: var(--accent); }
             section { padding: 60px 16px; }
@@ -511,6 +515,33 @@
             .hog-chart-wrap { height: 250px; }
         }
     </style>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://aetherisetf.com/#website",
+      "url": "https://aetherisetf.com/",
+      "name": "Aetheris (AETF)",
+      "description": "On-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact.",
+      "publisher": {
+        "@id": "https://aetherisetf.com/#org"
+      }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://aetherisetf.com/#org",
+      "name": "Aetheris",
+      "url": "https://aetherisetf.com/",
+      "logo": "https://aetherisetf.com/img/aetf_logo.png",
+      "sameAs": [
+        "https://x.com/AetherisETF"
+      ]
+    }
+  ]
+}
+    </script>
 </head>
 <body>
     <nav>
@@ -519,18 +550,18 @@
                 <img src="img/aetf_logo.png" alt="AETF" style="width:32px;height:32px;border-radius:50%;">
                 <span class="nav-title">Aetheris</span>
             </a>
-            <button class="hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('open')">
+            <button class="hamburger" aria-label="Open menu" aria-expanded="false" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('open')">
                 <span></span><span></span><span></span>
             </button>
             <div class="nav-links">
-                <a href="#basket" onclick="document.querySelector('.hamburger').classList.remove('active');document.querySelector('.nav-links').classList.remove('open')">Basket</a>
+                <a href="#pools" onclick="document.querySelector('.hamburger').classList.remove('active');document.querySelector('.nav-links').classList.remove('open')">Pools</a>
                 <a href="#hog-liquidity" onclick="document.querySelector('.hamburger').classList.remove('active');document.querySelector('.nav-links').classList.remove('open')">HOG liquidity</a>
                 <a href="#features" onclick="document.querySelector('.hamburger').classList.remove('active');document.querySelector('.nav-links').classList.remove('open')">Features</a>
                 <a href="#buy" onclick="document.querySelector('.hamburger').classList.remove('active');document.querySelector('.nav-links').classList.remove('open')">How to Buy</a>
                 <a href="whitepaper.html">Whitepaper</a>
             </div>
             <div class="nav-buttons">
-                <a href="https://app.liquihog.com/asset/3581842047" target="_blank" class="nav-cta liquihog"><img src="img/hog.png" alt="">LiquiHog</a>
+                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" class="nav-cta legacybtn pact"><img src="img/pact.png" alt="">Pact</a>
             </div>
         </div>
     </nav>
@@ -553,21 +584,20 @@
 
     <section class="hero">
         <div class="floating-tokens">
-            <img src="img/usdc.png" alt="USDC">
+            <img src="img/xalgo.png" alt="xALGO">
             <img src="img/fusdc.png" alt="fUSDC">
             <img src="img/hog.png" alt="HOG">
             <img src="img/aetf_logo.png" alt="AETF">
-            <img src="img/usdc.png" alt="USDC">
+            <img src="img/xalgo.png" alt="xALGO">
         </div>
         <div class="hero-content">
             <img src="img/aetf_logo.png" alt="AETF" class="hero-logo">
             <div class="hero-badge"><span class="dot"></span> Live on Algorand</div>
-            <h1><span>Diversified Token&nbsp;Pool</span><br>on Algorand</h1>
-            <p>One token. AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman, with pool balances and a pool-implied dollar mark visible on-chain.</p>
+            <h1><span>On-Chain Token&nbsp;Pool</span><br>on Algorand</h1>
+            <p>One token. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact, with pool balances and a pool-implied dollar mark visible on-chain.</p>
             <div class="hero-buttons">
-                <a href="https://app.liquihog.com/asset/3581842047" target="_blank" class="btn-primary" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);display:inline-flex;align-items:center;gap:8px;"><img src="img/hog.png" alt="" style="width:20px;height:20px;border-radius:4px;">Buy on LiquiHog</a>
-                <a href="https://app.tinyman.org/analytics/assets/detail/3581842047" target="_blank" class="btn-primary tinyman" style="display:inline-flex;align-items:center;gap:8px;"><img src="img/tinyman.png" alt="" style="width:20px;height:20px;border-radius:4px;">Buy on Tinyman</a>
-                <a href="#basket" class="btn-secondary">Learn More</a>
+                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" class="btn-primary legacybtn pact" style="display:inline-flex;align-items:center;gap:8px;"><img src="img/pact.png" alt="" style="width:20px;height:20px;border-radius:4px;">Buy on Pact</a>
+                <a href="#pools" class="btn-secondary">Learn More</a>
             </div>
             <div class="contract-box" onclick="navigator.clipboard.writeText('3581842047');this.querySelector('.copy').textContent='Copied!'">
                 <code>ASA: 3581842047</code>
@@ -587,7 +617,7 @@
         </div>
         <div class="stat">
             <div class="stat-value loading" id="statNav">...</div>
-            <div class="stat-label">AETF/USDC pool mark (thin USDC pools)</div>
+            <div class="stat-label" id="statNavLabel">AETF/fUSDC pool mark</div>
         </div>
         <div class="stat">
             <div class="stat-value loading" id="statHolders">...</div>
@@ -595,11 +625,11 @@
         </div>
     </div>
 
-    <section id="basket">
+    <section id="pools">
         <div class="section-inner" style="text-align:center;">
-            <div class="section-label">Basket Composition</div>
-            <div class="section-title">Three Markets. One Token.</div>
-            <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF provides liquidity in USDC, fUSDC, and HOG on LiquiHog STAMM and Tinyman. The displayed composition is pool-implied and updates from on-chain data.</div>
+            <div class="section-label">Pool Composition</div>
+            <h2 class="section-title">Three Markets. One Token.</h2>
+            <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF provides liquidity in fUSDC, HOG, and xALGO on Pact. The displayed composition is pool-implied and updates from on-chain data.</div>
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live pool-implied composition</div>
             <div class="donut-wrapper">
                 <div class="donut-container">
@@ -610,24 +640,24 @@
                     <img src="img/aetf_logo.png" alt="AETF" class="donut-logo">
                 </div>
             </div>
-            <div class="basket-grid">
-                <div class="basket-card" data-asset="usdc">
-                    <img src="img/usdc.png" alt="USDC" class="basket-logo">
-                    <div class="basket-name">USDC</div>
-                    <div class="basket-pct" id="pct-usdc">...</div>
-                    <div class="basket-desc">Dollar-denominated trading counterparty and the reference for the pool mark. The USDC pools are currently very shallow, so the mark can move on small trades. Pools on LiquiHog STAMM and Tinyman.</div>
+            <div class="poolmix-grid">
+                <div class="poolmix-card" data-asset="fusdc">
+                    <img src="img/fusdc.png" alt="fUSDC" class="poolmix-logo">
+                    <div class="poolmix-name">fUSDC</div>
+                    <div class="poolmix-pct" id="pct-fusdc">...</div>
+                    <div class="poolmix-desc">Folks Finance interest-bearing USDC, held in the Pact AETF/fUSDC pool. This pool is the reference for the AETF dollar mark. Part of this pool liquidity may earn variable lending yield from Folks. No APY or yield is promised.</div>
                 </div>
-                <div class="basket-card" data-asset="fusdc">
-                    <img src="img/fusdc.png" alt="fUSDC" class="basket-logo">
-                    <div class="basket-name">fUSDC</div>
-                    <div class="basket-pct" id="pct-fusdc">...</div>
-                    <div class="basket-desc">Folks Finance interest-bearing USDC. Part of this pool liquidity may earn variable lending yield from Folks. No APY or yield is promised.</div>
+                <div class="poolmix-card" data-asset="hog">
+                    <img src="img/hog.png" alt="HOG" class="poolmix-logo">
+                    <div class="poolmix-name">HOG</div>
+                    <div class="poolmix-pct" id="pct-hog">...</div>
+                    <div class="poolmix-desc">Algorand DeFi exposure through the public AETF/HOG pool on Pact.</div>
                 </div>
-                <div class="basket-card" data-asset="hog">
-                    <img src="img/hog.png" alt="HOG" class="basket-logo">
-                    <div class="basket-name">HOG</div>
-                    <div class="basket-pct" id="pct-hog">...</div>
-                    <div class="basket-desc">Algorand DeFi exposure through public AETF/HOG markets on LiquiHog STAMM and Tinyman.</div>
+                <div class="poolmix-card" data-asset="xalgo">
+                    <img src="img/xalgo.png" alt="xALGO" class="poolmix-logo">
+                    <div class="poolmix-name">xALGO</div>
+                    <div class="poolmix-pct" id="pct-xalgo">...</div>
+                    <div class="poolmix-desc">Folks Finance liquid-staked ALGO, held in the public AETF/xALGO pool on Pact.</div>
                 </div>
             </div>
         </div>
@@ -637,12 +667,12 @@
         <div class="section-inner">
             <div style="text-align:center;">
                 <div class="section-label">AETF / HOG pools</div>
-                <div class="section-title">The stable side of HOG liquidity</div>
+                <h2 class="section-title">The stable side of HOG liquidity</h2>
                 <div class="section-desc" style="margin-left:auto;margin-right:auto;">
-                    <p>HOG is LiquiHog's liquidity token. AETF steadies HOG's own market: our pools buy HOG when it dips and sell into rises, building our HOG position over time.</p>
-                    <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pools on LiquiHog STAMM and Tinyman do this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
+                    <p>HOG is LiquiHog's liquidity token. AETF provides liquidity to HOG's own market: our pools buy HOG when it dips and sell into rises, building our HOG position over time.</p>
+                    <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pool on Pact does this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
                 </div>
-                <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the AETF/HOG pools</div>
+                <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the AETF/HOG pool</div>
             </div>
             <div class="hog-live-grid">
                 <div class="hog-stat">
@@ -650,17 +680,11 @@
                     <div class="hog-stat-value loading" id="hogTotalHeld">--</div>
                     <div class="hog-stat-sub" id="hogPriceLine">Pool-implied HOG mark loading</div>
                 </div>
-                <div class="hog-venue hog-venue-lead">
-                    <img src="img/hog.png" alt="">
-                    <div class="hog-venue-name">LiquiHog STAMM</div>
-                    <div class="hog-venue-amt loading" id="hogVenueStamm">--</div>
-                    <div class="hog-venue-share" id="hogShareStamm"></div>
-                </div>
                 <div class="hog-venue">
-                    <img src="img/tinyman.png" alt="">
-                    <div class="hog-venue-name">Tinyman</div>
-                    <div class="hog-venue-amt loading" id="hogVenueTinyman">--</div>
-                    <div class="hog-venue-share" id="hogShareTinyman"></div>
+                    <img src="img/pact.png" alt="">
+                    <div class="hog-venue-name">Pact</div>
+                    <div class="hog-venue-amt loading" id="hogVenuePact">--</div>
+                    <div class="hog-venue-share" id="hogSharePact"></div>
                 </div>
             </div>
             <div class="hog-chart-card">
@@ -675,7 +699,7 @@
                     <canvas id="hogHistoryChart" aria-label="Daily HOG held in AETF/HOG pools and the pool-implied HOG dollar mark"></canvas>
                     <div class="hog-chart-empty" id="hogChartEmpty">Historical chart could not be loaded. Live pool figures above are still fetched on-chain when available.</div>
                 </div>
-                <p class="hog-chart-note">Daily end-of-day reserves, UTC, reconstructed from Algorand indexer records of the pool accounts and Pact application state. The series starts on 31 May 2026, when the Tinyman AETF/HOG pool was created. Replay was checked against live balances on 20 Nov 2026 (Asia/Bangkok). No points were interpolated. The near-empty print on 13-14 Jun 2026 is a liquidity withdrawal. Most of that liquidity was re-added on 15 Jun.</p>
+                <p class="hog-chart-note">Daily end-of-day reserves, UTC, reconstructed from Algorand indexer records of the AETF/HOG pool accounts (Tinyman, plus earlier LiquiHog and Pact venues while they held liquidity) and Pact application state. The series starts on 31 May 2026, when the Tinyman AETF/HOG pool was created. Since 21 Dec 2026 the AETF/HOG liquidity is on Pact. History through 20 Nov 2026 uses the earlier AETF/USDC pool mark, and from 21 Nov 2026 the HOG mark uses the AETF/fUSDC pool mark. The series runs through 27 Dec 2026 (UTC end of day), and the chart adds the current day from live Pact reserves. Replay was checked against live balances on 11 Dec 2026, and the extension was checked against the earlier reconstruction. No points were interpolated. The near-empty print on 13-14 Jun 2026 is a liquidity withdrawal. Most of that liquidity was re-added on 15 Jun.</p>
             </div>
             <div class="hog-explain">
                 <div class="hog-explain-card">
@@ -689,14 +713,14 @@
                     <p>Traders buy HOG from the pools, paying with AETF. The pools are left holding less HOG.</p>
                 </div>
             </div>
-            <p class="hog-foot">The pool-implied HOG mark is AETF's USDC pool mark multiplied by the AETF/HOG reserve ratio across these venues. AETF's own dollar mark can move. Past inventory changes do not guarantee future results.</p>
+            <p class="hog-foot">The pool-implied HOG mark is AETF's Pact fUSDC pool mark multiplied by the AETF/HOG reserve ratio in the Pact pool. AETF's own dollar mark can move. Past inventory changes do not guarantee future results.</p>
         </div>
     </section>
 
     <section id="features" style="background: var(--bg2);">
         <div class="section-inner" style="text-align:center;">
             <div class="section-label">Why AETF</div>
-            <div class="section-title">Built to be auditable</div>
+            <h2 class="section-title">Built to be auditable</h2>
             <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF is a native ASA with public liquidity pools. The pool-implied mark is observable, but it is not a fixed redemption price or guaranteed NAV.</div>
             <div class="features-grid">
                 <div class="feature">
@@ -707,12 +731,12 @@
                 <div class="feature">
                     <div class="feature-icon">⚖️</div>
                     <h3>Publicly observable</h3>
-                    <p>Pool balances and transactions are visible on-chain. The AETF/USDC pool supplies a market route and dollar mark, not contractual redemption.</p>
+                    <p>Pool balances and transactions are visible on-chain. The Pact AETF/fUSDC pool supplies a market route and dollar mark, not contractual redemption.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">📊</div>
-                    <h3>Multi-market basket</h3>
-                    <p>USDC, fUSDC, and HOG are connected through public AETF liquidity markets on LiquiHog STAMM and Tinyman. Actual weights can drift.</p>
+                    <h3>Multi-market pools</h3>
+                    <p>fUSDC, HOG, and xALGO are the pool assets, and AETF liquidity is currently in the Pact fUSDC, HOG, and xALGO pools. Actual weights can drift.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🤖</div>
@@ -722,7 +746,7 @@
                 <div class="feature">
                     <div class="feature-icon">💧</div>
                     <h3>Multiple exit routes</h3>
-                    <p>Public pools on LiquiHog STAMM and Tinyman provide trading routes. Depth is concentrated in the fUSDC and HOG pools, and the USDC pools are very shallow, so execution depends on depth, fees, market conditions, and slippage.</p>
+                    <p>Public pools on Pact provide trading routes across fUSDC, HOG, and xALGO, so execution depends on depth, fees, market conditions, and slippage.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🏛️</div>
@@ -736,7 +760,7 @@
     <section id="buy">
         <div class="section-inner" style="text-align:center;">
             <div class="section-label">Get Started</div>
-            <div class="section-title">How to Buy $AETF</div>
+            <h2 class="section-title">How to Buy $AETF</h2>
             <div class="section-desc" style="margin-left:auto;margin-right:auto;">Three simple steps to trade AETF through a public Algorand liquidity market.</div>
             <div class="steps">
                 <div class="step">
@@ -745,11 +769,11 @@
                 </div>
                 <div class="step">
                     <h3>Go to a DEX</h3>
-                    <p>Visit <a href="https://app.liquihog.com/asset/3581842047" target="_blank" style="color:var(--accent)">LiquiHog</a> or <a href="https://app.tinyman.org/analytics/assets/detail/3581842047" target="_blank" style="color:var(--accent)">Tinyman</a> and connect your wallet. Search for AETF (ASA <span style="white-space:nowrap">358&#8203;184&#8203;2047</span>).</p>
+                    <p>Visit <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" style="color:var(--accent)">Pact</a> and connect your wallet. Search for AETF (ASA <span style="white-space:nowrap">358&#8203;184&#8203;2047</span>).</p>
                 </div>
                 <div class="step">
                     <h3>Swap for $AETF</h3>
-                    <p>Swap through a public route after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.30% per swap on Tinyman and on the main LiquiHog STAMM tier (STAMM also has other fee tiers, and apps or routers can add their own fees). AETF is not directly redeemable from a protocol vault at a fixed price.</p>
+                    <p>Swap through a public route after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.36% per swap on the Pact AETF pools, and apps or routers can add their own fees. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
                 </div>
             </div>
         </div>
@@ -759,14 +783,19 @@
         <img src="img/aetf_logo.png" alt="AETF" style="width:48px;height:48px;border-radius:50%;margin-bottom:16px;">
         <div class="footer-links">
             <a href="https://allo.info/asset/3581842047" target="_blank">Allo.info</a>
-            <a href="https://app.liquihog.com/asset/3581842047" target="_blank">LiquiHog</a>
             <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank">Pact</a>
-            <a href="https://app.tinyman.org/analytics/assets/detail/3581842047" target="_blank">Tinyman</a>
             <a href="https://x.com/AetherisETF" target="_blank">Twitter/X</a>
             <a href="https://explorer.perawallet.app/asset/3581842047" target="_blank">Pera Explorer</a>
             <a href="https://algorand.co" target="_blank">Built on Algorand</a>
         </div>
-        <p>Aetheris. Diversified markets. Public reserves. Algorand.</p>
+        <div class="footer-links footer-trust" aria-label="Site information">
+            <a href="about.html">About</a>
+            <a href="methodology.html">Methodology &amp; Sources</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="contact.html">Contact</a>
+            <a href="disclaimer.html">Disclaimer</a>
+        </div>
+        <p>Aetheris. Public pools. Public reserves. Algorand.</p>
         <p style="margin-top: 8px; font-size: 12px; color: var(--text3);">AETF is not a registered security, not an investment fund, and not investment advice. This is a decentralized token on the Algorand blockchain. Do your own research. You can lose the value you put in. Past performance does not guarantee future results.</p>
     </footer>
 
@@ -797,20 +826,19 @@
         const STAMM_FUSDC_ADDR = 'XZVKRXQKZWPZ6LHJQ4KIUVP4PB3EWJ5NQ32ZPV3SOI5GP5I5IK6ESP7S4Q';
         const STAMM_HOG_ADDR = 'CLZEQ5JP6OZWBNVHOTYIWGEMRDVYVRPIAC7WLTF4JZWEOTSHSXRW4FRA34';
 
-        const BASKET_POOLS = [
-            { key: 'usdc-tinyman', pair: 'usdc', dex: 'Tinyman', kind: 'account', poolAddr: 'P3OYRTHNLAL6E6IKVOGKHKQBUCKC2W3JHCL3ITYI2OULSXC6QQTJOONITA', backingId: USDC_ID, backingDecimals: 6, backingPriceUsd: 1.0 },
-            { key: 'usdc-pact', pair: 'usdc', dex: 'Pact', kind: 'pact-app', appId: PACT_USDC_APP, poolAddr: PACT_USDC_APP_ADDR, backingId: USDC_ID, backingDecimals: 6, backingPriceUsd: 1.0 },
-            { key: 'usdc-stamm', pair: 'usdc', dex: 'STAMM', kind: 'account', poolAddr: STAMM_USDC_ADDR, backingId: USDC_ID, backingDecimals: 6, backingPriceUsd: 1.0 },
-            { key: 'fusdc-tinyman', pair: 'fusdc', dex: 'Tinyman', kind: 'account', poolAddr: '335Y6EWBEI3FSNWYDWRP2IBNEZ4TRJA7MNHXSRMGRGCI7U5KDNWFFYP27M', backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'fusdc-pact', pair: 'fusdc', dex: 'Pact', kind: 'pact-app', appId: PACT_FUSDC_APP, poolAddr: PACT_FUSDC_APP_ADDR, backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'fusdc-stamm', pair: 'fusdc', dex: 'STAMM', kind: 'account', poolAddr: STAMM_FUSDC_ADDR, backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'hog-tinyman', pair: 'hog', dex: 'Tinyman', kind: 'account', poolAddr: 'ADOOSJ75C4OMUCAMFRP2HKSH46MNGX5U5I753LEQSQ56UKQQLRJIU6KHMM', backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'hog-pact', pair: 'hog', dex: 'Pact', kind: 'pact-app', appId: PACT_HOG_APP, poolAddr: PACT_HOG_APP_ADDR, backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'hog-stamm', pair: 'hog', dex: 'STAMM', kind: 'account', poolAddr: STAMM_HOG_ADDR, backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null }
+        // Live AETF liquidity (Pact), as of 21 Dec 2026: three Pact pools.
+        // Pact reserves are read from each pool application's global state.
+        const PACT_XALGO_APP = 3776005338;
+        const XALGO_ID = 1134696561;
+        const MIN_POOL_TVL_USD = 1000; // pools under $1,000 are ignored (dust)
+        const AETF_POOLS = [
+            { key: 'fusdc-pact', pair: 'fusdc', dex: 'Pact', kind: 'pact-app', appId: PACT_FUSDC_APP, backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
+            { key: 'hog-pact', pair: 'hog', dex: 'Pact', kind: 'pact-app', appId: PACT_HOG_APP, backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null },
+            { key: 'xalgo-pact', pair: 'xalgo', dex: 'Pact', kind: 'pact-app', appId: PACT_XALGO_APP, backingId: XALGO_ID, backingDecimals: 6, backingPriceUsd: null }
         ];
 
-        const POOL_COLORS = { usdc: '#2775ca', fusdc: '#1d9dd8', hog: '#ff6b8a' };
-        const POOL_NAMES = { usdc: 'USDC', fusdc: 'fUSDC', hog: 'HOG' };
+        const POOL_COLORS = { fusdc: '#1d9dd8', hog: '#ff6b8a', xalgo: '#7c6cf0' };
+        const POOL_NAMES = { fusdc: 'fUSDC', hog: 'HOG', xalgo: 'xALGO' };
 
         // External holders exclude project wallets, current pool accounts, the Pact vault,
         // and leftover legacy Tinyman pool accounts.
@@ -823,13 +851,18 @@
             PACT_USDC_APP_ADDR,
             PACT_FUSDC_APP_ADDR,
             PACT_HOG_APP_ADDR,
+            'BFL3MYHMTUSWPC4JQXC6YLUXMVCQRJRDV4XQHVXJSEYEH4A4EGRGMFDFTU', // xALGO Pact pool app 3776005338
             PACT_VAULT_ADDR, // Pact shared vault, app 3656084807
             STAMM_USDC_ADDR,
             STAMM_FUSDC_ADDR,
             STAMM_HOG_ADDR,
             'ILLRU7CX5BAFWAVYVD7PY5ETZ2QW524T4J6S4VA4Y77KEBUXBJHZRWY3YE', // legacy Tinyman pool
             'WOQ3X6SRKXTJMJIQ7YSW5YE72MZLM5ZRTCPXQQMTFCR64SUHCXSUSD6JPY', // legacy Tinyman pool
-            'WY6CEMU74RDFHCMIOQXQ3VDPC4CHQOF3LODDGZAYVV5CCTL43G5UTR27CI'  // legacy Tinyman pool
+            'WY6CEMU74RDFHCMIOQXQ3VDPC4CHQOF3LODDGZAYVV5CCTL43G5UTR27CI', // legacy Tinyman pool
+            'X3ZUQK6INKP24G5M3E25ONHDX3MCUGCLJUJJIM7BI43LUSFJN4KB5O6USA', // old LiquiHog STAMM v2 AETF/HOG pool
+            'SMFKWPZNC6HV5NF3HQMYULQJDHAUK36DPHKOLJGISMMSPWMEQSBI7L5754', // old LiquiHog STAMM v2 AETF/fUSDC pool
+            'LQUIPIHZXSIE66VEF6DL34SNXNWOVTCGZKUXMO7MYU4IQTNN7MZESYWJH4', // old LiquiHog STAMM FOLKS/AETF pool
+            'VP4CAL7KQT7DZW4JU27X53HCOIQXMSI54VITNNQ4DIT2VD66OSC52TAPV4'  // old LiquiHog STAMM v2 AETF/USDC pool
         ]);
 
         function setStatValue(id, value) {
@@ -948,13 +981,13 @@
                 const el = document.getElementById(id);
                 if (el) { el.textContent = ''; el.classList.remove('loading'); }
             });
-            ['pct-usdc', 'pct-fusdc', 'pct-hog'].forEach(id => {
+            ['pct-fusdc', 'pct-hog', 'pct-xalgo'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) el.textContent = '';
             });
             const donut = document.getElementById('donutChart');
             if (donut) donut.innerHTML = '<circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="16" opacity="0.35"/>';
-            ['hogTotalHeld', 'hogPriceLine', 'hogVenueTinyman', 'hogVenuePact', 'hogVenueStamm', 'hogShareTinyman', 'hogSharePact', 'hogShareStamm'].forEach(id => {
+            ['hogTotalHeld', 'hogPriceLine', 'hogVenuePact', 'hogSharePact'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
                     el.textContent = '';
@@ -974,65 +1007,71 @@
             try {
                 const [fusdcPriceUsd, allBalances] = await Promise.all([
                     getFolksFusdcPriceUsd(),
-                    Promise.all(BASKET_POOLS.map(getPoolBalances))
+                    Promise.all(AETF_POOLS.map(getPoolBalances))
                 ]);
-                BASKET_POOLS.forEach(pool => {
+                AETF_POOLS.forEach(pool => {
                     if (pool.pair === 'fusdc') pool.backingPriceUsd = fusdcPriceUsd;
                 });
 
-                // Pool-implied AETF/USDC mark from the three USDC pools, liquidity-weighted.
+                // Pool-implied AETF dollar mark from the Pact AETF/fUSDC pool (app 3776028497):
+                // fUSDC reserve * live fUSDC price / AETF reserve.
+                // The Pact fUSDC pool is ignored if it holds under $1,000 (dust).
+                // No fallback to old Tinyman or USDC pools, which now hold only dust.
                 // This is not an independent NAV or fixed redemption value.
-                let usdcAetf = 0;
-                let usdcUsd = 0;
-                BASKET_POOLS.forEach((pool, i) => {
-                    const bal = allBalances[i];
-                    if (pool.pair === 'usdc' && bal.aetf > 0) {
-                        usdcAetf += bal.aetf;
-                        usdcUsd += bal.backing * (pool.backingPriceUsd || 1);
+                let aetfPrice = null;
+                allBalances.forEach((bal, i) => {
+                    const pool = AETF_POOLS[i];
+                    if (pool.key === 'fusdc-pact' && bal.aetf > 0 && bal.backing > 0 && fusdcPriceUsd > 0) {
+                        const poolTvl = 2 * bal.backing * fusdcPriceUsd;
+                        if (poolTvl >= MIN_POOL_TVL_USD) {
+                            aetfPrice = (bal.backing * fusdcPriceUsd) / bal.aetf;
+                        }
                     }
                 });
-                if (usdcAetf <= 0) {
+                if (!(aetfPrice > 0) || !isFinite(aetfPrice)) {
                     clearLiveFigures();
                     return;
                 }
-                const aetfPrice = usdcUsd / usdcAetf;
+                const navLabel = document.getElementById('statNavLabel');
+                if (navLabel) navLabel.textContent = 'Pact AETF/fUSDC pool mark';
                 document.getElementById('dataError')?.remove();
 
                 document.getElementById('livePrice').textContent = '$' + aetfPrice.toFixed(4);
 
                 let totalTvl = 0;
-                const pairTvl = { usdc: 0, fusdc: 0, hog: 0 };
-                const hogHeld = { tinyman: 0, pact: 0, stamm: 0 };
+                const pairTvl = { fusdc: 0, hog: 0, xalgo: 0 };
+                let hogPact = 0;
                 let hogAetf = 0;
                 let hogQty = 0;
 
-                BASKET_POOLS.forEach((pool, i) => {
+                AETF_POOLS.forEach((pool, i) => {
                     const bal = allBalances[i];
+                    if (!(bal.aetf > 0) || !(bal.backing > 0)) return;
+                    const aetfSideUsd = bal.aetf * aetfPrice;
                     const backingPriceUsd = pool.backingPriceUsd != null
                         ? pool.backingPriceUsd
-                        : (bal.backing > 0 ? (bal.aetf * aetfPrice) / bal.backing : 0);
-                    const tvl = (bal.aetf * aetfPrice) + (bal.backing * backingPriceUsd);
+                        : (aetfSideUsd / bal.backing);
+                    const tvl = aetfSideUsd + (bal.backing * backingPriceUsd);
+                    if (!(tvl >= MIN_POOL_TVL_USD)) return; // ignore dust pools under $1,000
                     totalTvl += tvl;
                     if (pairTvl[pool.pair] !== undefined) pairTvl[pool.pair] += tvl;
                     if (pool.pair === 'hog') {
                         hogAetf += bal.aetf;
                         hogQty += bal.backing;
-                        if (pool.dex === 'Tinyman') hogHeld.tinyman = bal.backing;
-                        else if (pool.dex === 'Pact') hogHeld.pact = bal.backing;
-                        else if (pool.dex === 'STAMM') hogHeld.stamm = bal.backing;
+                        hogPact += bal.backing;
                     }
                 });
 
                 const tvlEl = document.getElementById('liveTvl');
                 if (tvlEl) tvlEl.textContent = '$' + Math.round(totalTvl).toLocaleString('en-US');
 
-                const hogUsd = (usdcAetf > 0 && hogQty > 0) ? (aetfPrice * hogAetf / hogQty) : null;
-                updateHogLive({ tinyman: hogHeld.tinyman, pact: hogHeld.pact, stamm: hogHeld.stamm, total: hogQty, hogUsd, aetfPrice, usdcOk: usdcAetf > 0 });
+                const hogUsd = (aetfPrice > 0 && hogQty > 0) ? (aetfPrice * hogAetf / hogQty) : null;
+                updateHogLive({ pact: hogPact, total: hogQty, hogUsd, aetfPrice, markOk: true });
 
                 const circumference = 2 * Math.PI * 52;
                 let donutSegments = '';
                 let offset = 0;
-                const pairOrder = ['usdc', 'fusdc', 'hog'];
+                const pairOrder = ['fusdc', 'hog', 'xalgo'];
                 for (const pair of pairOrder) {
                     const tvl = pairTvl[pair];
                     const pct = totalTvl > 0 ? (tvl / totalTvl * 100) : 0;
@@ -1049,16 +1088,16 @@
                 document.querySelectorAll('.donut-segment').forEach(seg => {
                     seg.addEventListener('mouseenter', () => {
                         const key = seg.getAttribute('data-asset');
-                        const card = document.querySelector(`.basket-card[data-asset="${key}"]`);
+                        const card = document.querySelector(`.poolmix-card[data-asset="${key}"]`);
                         if (card) card.classList.add('highlight');
                     });
                     seg.addEventListener('mouseleave', () => {
                         const key = seg.getAttribute('data-asset');
-                        const card = document.querySelector(`.basket-card[data-asset="${key}"]`);
+                        const card = document.querySelector(`.poolmix-card[data-asset="${key}"]`);
                         if (card) card.classList.remove('highlight');
                     });
                 });
-                document.querySelectorAll('.basket-card[data-asset]').forEach(card => {
+                document.querySelectorAll('.poolmix-card[data-asset]').forEach(card => {
                     card.addEventListener('mouseenter', () => {
                         const key = card.getAttribute('data-asset');
                         const seg = document.querySelector(`.donut-segment[data-asset="${key}"]`);
@@ -1120,12 +1159,12 @@
             const today = utcToday();
             const row = {
                 date: today,
-                hog_tinyman: live.tinyman,
+                hog_tinyman: 0,
                 hog_pact: live.pact,
-                hog_stamm: live.stamm,
+                hog_stamm: 0,
                 hog_total: live.total,
                 hog_usd: live.hogUsd,
-                venues: ['tinyman', 'stamm', 'pact'],
+                venues: ['pact'],
                 observed: true
             };
             const last = daily[daily.length - 1];
@@ -1154,12 +1193,11 @@
                 totalEl.textContent = formatHogAmt(live.total) + ' HOG';
             }
             if (priceEl) {
-                priceEl.textContent = (live.usdcOk && live.hogUsd != null)
+                priceEl.textContent = (live.markOk && live.hogUsd != null)
                     ? ('Pool-implied HOG mark $' + live.hogUsd.toFixed(4))
                     : '';
             }
-            setVenue('hogVenueTinyman', 'hogShareTinyman', live.tinyman, live.total);
-                        setVenue('hogVenueStamm', 'hogShareStamm', live.stamm, live.total);
+            setVenue('hogVenuePact', 'hogSharePact', live.pact, live.total);
 
             if (hogChart && hogHistoryPayload && live.hogUsd != null) {
                 const daily = upsertToday(hogHistoryPayload.daily.slice(), live);
@@ -1308,3 +1346,4 @@
     </script>
 </body>
 </html>
+
