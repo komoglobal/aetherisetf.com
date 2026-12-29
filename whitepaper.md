@@ -7,11 +7,11 @@
 
 ## Abstract
 
-Aetheris (AETF) is an on-chain token pool built on Algorand. AETF provides liquidity in Folks V2 USDC (fUSDC), HOG, and xALGO on Pact.
+Aetheris (AETF) is an on-chain token pool built on Algorand. AETF provides liquidity in Folks V2 USDC (fUSDC), HOG, and xALGO liquidity pools on Algorand.
 
 AETF is designed to offer exposure to several markets through public liquidity markets. Its AMM pools can allow permissionless arbitrage to align AETF prices across markets, but they do not enforce target weights, guarantee NAV tracking, or buy dips according to an independent valuation rule. The ASA itself is simple. The external AMM pools have their own smart-contract and liquidity risks.
 
-> **Market update (December 2026):** Since 21 Dec 2026, AETF provides liquidity in three pools on Pact: fUSDC/AETF, HOG/AETF, and xALGO/AETF. fUSDC is Folks Finance interest-bearing USDC, so part of the pool liquidity earns lending yield. No APY or yield is guaranteed.
+> **Market update (December 2026):** Since 21 Dec 2026, AETF provides liquidity in three Algorand liquidity pools: fUSDC/AETF, HOG/AETF, and xALGO/AETF. fUSDC is Folks Finance interest-bearing USDC, so part of the pool liquidity earns lending yield. No APY or yield is guaranteed.
 
 ---
 
@@ -32,9 +32,9 @@ AETF packages public trading markets against three assets into one token:
 
 | Asset | Role | Provider |
 |-------|------|----------|
-| **fUSDC** | Folks Finance interest-bearing USDC and the primary price reference through the Pact AETF/fUSDC pool. Part of pool liquidity may earn variable lending yield from Folks. No APY or yield is promised. | Folks Finance |
+| **fUSDC** | Folks Finance interest-bearing USDC and the primary price reference through the AETF/fUSDC pool. Part of pool liquidity may earn variable lending yield from Folks. No APY or yield is promised. | Folks Finance |
 | **HOG** | LiquiHog's liquidity token, which trades in the public AETF/HOG pool | LiquiHog |
-| **xALGO** | Folks Finance liquid-staked ALGO, which trades in the public AETF/xALGO pool on Pact | Folks Finance |
+| **xALGO** | Folks Finance liquid-staked ALGO, which trades in the public AETF/xALGO pool on Algorand | Folks Finance |
 
 Live pool-implied composition is displayed on [aetherisetf.com](https://aetherisetf.com). Actual pool-side weights can drift as markets trade and liquidity changes.
 
@@ -44,11 +44,11 @@ Live pool-implied composition is displayed on [aetherisetf.com](https://aetheris
 
 ### 3.1 Structure
 
-AETF is an Algorand Standard Asset (ASA) with a fixed supply of **10,000 AETF**. The token is currently paired with fUSDC, HOG, and xALGO in three liquidity pools on Pact:
+AETF is an Algorand Standard Asset (ASA) with a fixed supply of **10,000 AETF**. The token is currently paired with fUSDC, HOG, and xALGO in three Algorand liquidity pools:
 
-- AETF / fUSDC (Pact, app 3776028497)
-- AETF / HOG (Pact, app 3775943032)
-- AETF / xALGO (Pact, app 3776005338)
+- AETF / fUSDC (Algorand app 3776028497)
+- AETF / HOG (Algorand app 3775943032)
+- AETF / xALGO (Algorand app 3776005338)
 
 The combined value of the pools can be reported as pool-implied marked TVL, but it is not an independent NAV calculation or a fixed redemption reserve. Current weights drift with market trades, liquidity operations, and liquidity changes.
 
@@ -65,7 +65,7 @@ This describes a market-alignment mechanism, not a promised strategy or a guaran
 
 ### 3.3 Price Discovery
 
-AETF's observable price is determined by trading across the public pools. The primary price reference is the Pact AETF/fUSDC pool (app 3776028497), because fUSDC is a dollar-denominated, interest-bearing USDC asset. Pools holding under $1,000 are ignored. A pool-implied marked value can be calculated from the pool states, but it is not an independent NAV or a fixed redemption price.
+AETF's observable price is determined by trading across the public pools. The primary price reference is the AETF/fUSDC pool (app 3776028497), because fUSDC is a dollar-denominated, interest-bearing USDC asset. Pools holding under $1,000 are ignored. A pool-implied marked value can be calculated from the pool states, but it is not an independent NAV or a fixed redemption price.
 
 ---
 
@@ -74,15 +74,15 @@ AETF's observable price is determined by trading across the public pools. The pr
 Allocations and pool-side weights change through market trades, liquidity flows, and liquidity changes. None of the points below is a guaranteed floor or a current NAV statement.
 
 ### Dollar and lending-market counterparties
-- **xALGO pools**: Provide the public AETF/xALGO market on Pact. xALGO follows the ALGO price, so ALGO moves affect this sleeve.
-- **fUSDC pools**: fUSDC is Folks Finance interest-bearing USDC, so part of this liquidity earns lending yield. The Pact AETF/fUSDC pool is the primary AETF price reference. Yield can vary, is not guaranteed, and is not stated here as an APY. These pools also carry Folks Finance protocol risk.
+- **xALGO pools**: Provide the public AETF/xALGO market on Algorand. xALGO follows the ALGO price, so ALGO moves affect this sleeve.
+- **fUSDC pools**: fUSDC is Folks Finance interest-bearing USDC, so part of this liquidity earns lending yield. The AETF/fUSDC pool is the primary AETF price reference. Yield can vary, is not guaranteed, and is not stated here as an APY. These pools also carry Folks Finance protocol risk.
 
 ### DeFi exposure
-- **HOG pools**: Provide the public AETF/HOG market on Pact. HOG is a single DeFi project, so its failure would affect this sleeve.
+- **HOG pools**: Provide the public AETF/HOG market on Algorand. HOG is a single DeFi project, so its failure would affect this sleeve.
 
 ### Risk separation
 - AETF is a standard ASA with no custom allocation contract
-- Liquidity pools are managed by third-party AMM smart contracts (currently Pact) with their own protocol, implementation, and liquidity risks
+- Liquidity pools are managed by third-party AMM smart contracts (currently the DEX hosting the pools) with their own protocol, implementation, and liquidity risks
 - The ASA's freeze and clawback fields are publicly observable. Users should verify the current chain state rather than rely on a static document
 
 ---
@@ -103,7 +103,7 @@ Allocations and pool-side weights change through market trades, liquidity flows,
 | **Manager** | 5LEDUTOGIWSMD2MZW4FIYJ2W3KZU262H2K3F7R2BBQNMHUYNDFHEA77UJQ |
 
 ### Supply Distribution
-The entire supply of 10,000 AETF was initially deployed across public liquidity pools. Current balances and pool-side weights change with swaps, arbitrage, liquidity operations, and liquidity changes, so earlier launch targets are not current allocation guarantees. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact. There are no team allocations or vesting schedules in the stated launch design. Pool balances are publicly verifiable. That does not create fixed-price redemption.
+The entire supply of 10,000 AETF was initially deployed across public liquidity pools. Current balances and pool-side weights change with swaps, arbitrage, liquidity operations, and liquidity changes, so earlier launch targets are not current allocation guarantees. AETF provides liquidity in fUSDC, HOG, and xALGO liquidity pools on Algorand. There are no team allocations or vesting schedules in the stated launch design. Pool balances are publicly verifiable. That does not create fixed-price redemption.
 
 ---
 
@@ -130,7 +130,7 @@ Every aspect of AETF is publicly auditable:
 ### Phase 1: Launch ✅
 - Token creation and liquidity seeding
 - Website launch (aetherisetf.com)
-- Tinyman integration
+- Algorand DEX integration
 - Community building and first communications
 
 ### Phase 2: Growth (Q3 2026)
@@ -158,8 +158,8 @@ Every aspect of AETF is publicly auditable:
 
 | Feature | AETF | Typical DeFi Token |
 |---------|------|-------------------|
-| Multiple markets | ✅ fUSDC, HOG, and xALGO across public Pact pools | ❌ Single asset |
-| Active venues | ✅ Pact | ⚠️ Varies |
+| Multiple markets | ✅ fUSDC, HOG, and xALGO across public Algorand liquidity pools | ❌ Single asset |
+| Active venues | ✅ Algorand liquidity pools | ⚠️ Varies |
 | LP fee exposure | ✅ Fees accrue to LP positions | ❌ None |
 | Custom allocation contract | ✅ None in AETF ASA | ⚠️ Varies |
 | Market alignment | ✅ Permissionless AMM arbitrage may align prices | ❌ Requires a separate policy |
@@ -187,7 +187,7 @@ AETF is not a registered security, investment fund, or financial product. It is 
 ## 10. Links
 
 - **Website**: [aetherisetf.com](https://aetherisetf.com)
-- **LiquiHog**: [Buy AETF](https://app.liquihog.com/swap?in=0&out=3581842047). Routes through Pact, Tinyman and LiquiHog pools for the best price.
+- **LiquiHog**: [Buy AETF](https://app.liquihog.com/swap?in=0&out=3581842047). Opens LiquiHog in a new tab. Routes across Algorand pools for the best price.
 - **Twitter**: [@AetherisETF](https://x.com/AetherisETF)
 - **Algorand Explorer**: [ASA 3581842047](https://explorer.perawallet.app/asset/3581842047/)
 

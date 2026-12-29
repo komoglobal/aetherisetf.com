@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="format-detection" content="telephone=no">
     <title>Aetheris (AETF) | On-Chain Token Pool on Algorand</title>
-    <meta name="description" content="Aetheris is an on-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact. Pool-implied marks and reserves are visible on-chain. Not a registered security.">
+    <meta name="description" content="Aetheris is an on-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO liquidity pools on Algorand. Pool-implied marks and reserves are visible on-chain. Not a registered security.">
     <meta property="og:title" content="Aetheris ($AETF)">
-    <meta property="og:description" content="On-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact.">
+    <meta property="og:description" content="On-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO liquidity pools on Algorand.">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:site" content="@AetherisETF">
@@ -370,7 +370,7 @@
         .hog-venue-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
         .hog-venue-amt { font-size: 22px; font-weight: 800; color: var(--accent); }
         .hog-venue-share { font-size: 12px; color: var(--text3); margin-top: 4px; }
-        .hog-pact-mark {
+        .hog-pool-mark {
             width: 36px; height: 36px; border-radius: 8px; margin: 0 auto 10px;
             background: linear-gradient(135deg, #3b82f6, #60a5fa);
             display: flex; align-items: center; justify-content: center;
@@ -479,8 +479,8 @@
             .hog-stat { grid-column: 1 / -1; padding: 20px 16px; }
             .hog-stat-value { font-size: 26px; }
             .hog-venue { padding: 16px 10px; }
-            .hog-venue img, .hog-pact-mark { width: 32px; height: 32px; margin-bottom: 6px; }
-            .hog-pact-mark { font-size: 13px; }
+            .hog-venue img, .hog-pool-mark { width: 32px; height: 32px; margin-bottom: 6px; }
+            .hog-pool-mark { font-size: 13px; }
             .hog-venue-name { font-size: 13px; line-height: 1.25; }
             .hog-venue-amt { font-size: 18px; }
             .hog-venue-share { font-size: 12px; line-height: 1.3; }
@@ -534,12 +534,12 @@
         }
 .buy-section-action { margin-top: 32px; text-align: center; }
         .buy-section-action .btn-primary { position: relative; }
-        .nav-buttons a.nav-cta.pact-chart {
+        .nav-buttons a.nav-cta.asset-chart {
             background: transparent; color: var(--text);
             border: 1px solid var(--border); box-shadow: none;
             white-space: nowrap; min-height: 44px;
         }
-        .nav-buttons a.nav-cta.pact-chart:hover {
+        .nav-buttons a.nav-cta.asset-chart:hover {
             border-color: var(--accent); color: var(--accent); box-shadow: none;
         }
         @media (max-width: 768px) {
@@ -555,7 +555,7 @@
       "@id": "https://aetherisetf.com/#website",
       "url": "https://aetherisetf.com/",
       "name": "Aetheris (AETF)",
-      "description": "On-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact.",
+      "description": "On-chain token pool on Algorand. AETF provides liquidity in fUSDC, HOG, and xALGO liquidity pools on Algorand.",
       "publisher": {
         "@id": "https://aetherisetf.com/#org"
       }
@@ -592,7 +592,7 @@
                 <a href="whitepaper.html">Whitepaper</a>
             </div>
             <div class="nav-buttons">
-                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" rel="noopener" class="nav-cta pact-chart"><img src="img/pact.png" alt="">Pact chart</a>
+                <a href="https://app.liquihog.com/asset/3581842047" target="_blank" rel="noopener" class="nav-cta asset-chart">Chart</a>
             </div>
         </div>
     </nav>
@@ -625,12 +625,12 @@
             <img src="img/aetf_logo.png" alt="AETF" class="hero-logo">
             <div class="hero-badge"><span class="dot"></span> Live on Algorand</div>
             <h1><span>On-Chain Token&nbsp;Pool</span><br>on Algorand</h1>
-            <p>One token. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact, with pool balances and a pool-implied dollar mark visible on-chain.</p>
+            <p>One token. AETF provides liquidity in fUSDC, HOG, and xALGO liquidity pools on Algorand, with pool balances and a pool-implied dollar mark visible on-chain.</p>
             <div class="hero-buttons">
                 <a href="https://app.liquihog.com/swap?in=0&amp;out=3581842047" target="_blank" rel="noopener" class="btn-primary buy-aetf" aria-describedby="hero-buy-note">Buy AETF</a>
                 <a href="#pools" class="btn-secondary">Learn More</a>
             </div>
-            <p class="buy-note" id="hero-buy-note">Opens LiquiHog in a new tab. Routes through Pact, Tinyman and LiquiHog pools for the best price.</p>
+            <p class="buy-note" id="hero-buy-note">Opens LiquiHog in a new tab. Routes across Algorand pools for the best price.</p>
             <div class="contract-box" onclick="navigator.clipboard.writeText('3581842047');this.querySelector('.copy').textContent='Copied!'">
                 <code>ASA: 3581842047</code>
                 <span class="copy">Copy</span>
@@ -661,7 +661,7 @@
         <div class="section-inner" style="text-align:center;">
             <div class="section-label">Pool Composition</div>
             <h2 class="section-title">Three Markets. One Token.</h2>
-            <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF provides liquidity in fUSDC, HOG, and xALGO on Pact. The displayed composition is pool-implied and updates from on-chain data.</div>
+            <div class="section-desc" style="margin-left:auto;margin-right:auto;">AETF provides liquidity in fUSDC, HOG, and xALGO liquidity pools on Algorand. The displayed composition is pool-implied and updates from on-chain data.</div>
             <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live pool-implied composition</div>
             <div class="donut-wrapper">
                 <div class="donut-container">
@@ -677,19 +677,19 @@
                     <img src="img/fusdc.png" alt="fUSDC" class="poolmix-logo">
                     <div class="poolmix-name">fUSDC</div>
                     <div class="poolmix-pct" id="pct-fusdc">...</div>
-                    <div class="poolmix-desc">Folks Finance interest-bearing USDC, held in the Pact AETF/fUSDC pool. This pool is the reference for the AETF dollar mark. Part of this pool liquidity may earn variable lending yield from Folks. No APY or yield is promised.</div>
+                    <div class="poolmix-desc">Folks Finance interest-bearing USDC, held in the AETF/fUSDC pool. This pool is the reference for the AETF dollar mark. Part of this pool liquidity may earn variable lending yield from Folks. No APY or yield is promised.</div>
                 </div>
                 <div class="poolmix-card" data-asset="hog">
                     <img src="img/hog.png" alt="HOG" class="poolmix-logo">
                     <div class="poolmix-name">HOG</div>
                     <div class="poolmix-pct" id="pct-hog">...</div>
-                    <div class="poolmix-desc">Algorand DeFi exposure through the public AETF/HOG pool on Pact.</div>
+                    <div class="poolmix-desc">Algorand DeFi exposure through the public AETF/HOG pool on Algorand.</div>
                 </div>
                 <div class="poolmix-card" data-asset="xalgo">
                     <img src="img/xalgo.png" alt="xALGO" class="poolmix-logo">
                     <div class="poolmix-name">xALGO</div>
                     <div class="poolmix-pct" id="pct-xalgo">...</div>
-                    <div class="poolmix-desc">Folks Finance liquid-staked ALGO, held in the public AETF/xALGO pool on Pact.</div>
+                    <div class="poolmix-desc">Folks Finance liquid-staked ALGO, held in the public AETF/xALGO pool on Algorand.</div>
                 </div>
             </div>
         </div>
@@ -702,7 +702,7 @@
                 <h2 class="section-title">The stable side of HOG liquidity</h2>
                 <div class="section-desc" style="margin-left:auto;margin-right:auto;">
                     <p>HOG is LiquiHog's liquidity token. AETF provides liquidity to HOG's own market: our pools buy HOG when it dips and sell into rises, building our HOG position over time.</p>
-                    <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pool on Pact does this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
+                    <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pool on Algorand does this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
                 </div>
                 <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the AETF/HOG pool</div>
             </div>
@@ -713,10 +713,9 @@
                     <div class="hog-stat-sub" id="hogPriceLine">Pool-implied HOG mark loading</div>
                 </div>
                 <div class="hog-venue">
-                    <img src="img/pact.png" alt="">
-                    <div class="hog-venue-name">Pact</div>
-                    <div class="hog-venue-amt loading" id="hogVenuePact">--</div>
-                    <div class="hog-venue-share" id="hogSharePact"></div>
+                    <div class="hog-venue-name">Algorand liquidity pools</div>
+                    <div class="hog-venue-amt loading" id="hogVenuePools">--</div>
+                    <div class="hog-venue-share" id="hogSharePools"></div>
                 </div>
             </div>
             <div class="hog-chart-card">
@@ -731,7 +730,7 @@
                     <canvas id="hogHistoryChart" aria-label="Daily HOG held in AETF/HOG pools and the pool-implied HOG dollar mark"></canvas>
                     <div class="hog-chart-empty" id="hogChartEmpty">Historical chart could not be loaded. Live pool figures above are still fetched on-chain when available.</div>
                 </div>
-                <p class="hog-chart-note">Daily end-of-day reserves, UTC, reconstructed from Algorand indexer records of the AETF/HOG pool accounts (Tinyman, plus earlier LiquiHog and Pact venues while they held liquidity) and Pact application state. The series starts on 31 May 2026, when the Tinyman AETF/HOG pool was created. Since 21 Dec 2026 the AETF/HOG liquidity is on Pact. History through 20 Nov 2026 uses the earlier AETF/USDC pool mark, and from 21 Nov 2026 the HOG mark uses the AETF/fUSDC pool mark. The series runs through 27 Dec 2026 (UTC end of day), and the chart adds the current day from live Pact reserves. Replay was checked against live balances on 11 Dec 2026, and the extension was checked against the earlier reconstruction. No points were interpolated. The near-empty print on 13-14 Jun 2026 is a liquidity withdrawal. Most of that liquidity was re-added on 15 Jun.</p>
+                <p class="hog-chart-note">Daily end-of-day reserves, UTC, reconstructed from Algorand indexer records of the AETF/HOG pool accounts across the Algorand DEXs while they held liquidity, and pool application state. AETF moved liquidity between Algorand DEXs over time. The series starts on 31 May 2026, when the first AETF/HOG pool was created. Since 21 Dec 2026 most of the AETF/HOG liquidity has been in the DEX hosting the current pools. History through 20 Nov 2026 uses the earlier AETF/USDC pool mark, and from 21 Nov 2026 the HOG mark uses the AETF/fUSDC pool mark. The series runs through 27 Dec 2026 (UTC end of day), and the chart adds the current day from live pool reserves. Replay was checked against live balances on 11 Dec 2026, and the extension was checked against the earlier reconstruction. No points were interpolated. The near-empty print on 13-14 Jun 2026 is a liquidity withdrawal. Most of that liquidity was re-added on 15 Jun.</p>
             </div>
             <div class="hog-explain">
                 <div class="hog-explain-card">
@@ -745,7 +744,7 @@
                     <p>Traders buy HOG from the pools, paying with AETF. The pools are left holding less HOG.</p>
                 </div>
             </div>
-            <p class="hog-foot">The pool-implied HOG mark is AETF's Pact fUSDC pool mark multiplied by the AETF/HOG reserve ratio in the Pact pool. AETF's own dollar mark can move. Past inventory changes do not guarantee future results.</p>
+            <p class="hog-foot">The pool-implied HOG mark is AETF's fUSDC pool mark multiplied by the AETF/HOG reserve ratio in the AETF/HOG pool. AETF's own dollar mark can move. Past inventory changes do not guarantee future results.</p>
         </div>
     </section>
 
@@ -763,12 +762,12 @@
                 <div class="feature">
                     <div class="feature-icon">⚖️</div>
                     <h3>Publicly observable</h3>
-                    <p>Pool balances and transactions are visible on-chain. The Pact AETF/fUSDC pool supplies a market route and dollar mark, not contractual redemption.</p>
+                    <p>Pool balances and transactions are visible on-chain. The AETF/fUSDC pool supplies a market route and dollar mark, not contractual redemption.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">📊</div>
                     <h3>Multi-market pools</h3>
-                    <p>fUSDC, HOG, and xALGO are the pool assets, and AETF liquidity is currently in the Pact fUSDC, HOG, and xALGO pools. Actual weights can drift.</p>
+                    <p>fUSDC, HOG, and xALGO are the pool assets, and AETF liquidity is currently in the fUSDC, HOG, and xALGO pools on Algorand. Actual weights can drift.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🤖</div>
@@ -778,7 +777,7 @@
                 <div class="feature">
                     <div class="feature-icon">💧</div>
                     <h3>Multiple exit routes</h3>
-                    <p>Public pools on Pact provide trading routes across fUSDC, HOG, and xALGO, so execution depends on depth, fees, market conditions, and slippage.</p>
+                    <p>Public pools on Algorand provide trading routes across fUSDC, HOG, and xALGO, so execution depends on depth, fees, market conditions, and slippage.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">🏛️</div>
@@ -805,12 +804,12 @@
                 </div>
                 <div class="step">
                     <h3>Swap for $AETF</h3>
-                    <p>Swap ALGO for AETF after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.36% per swap on the Pact AETF pools, and apps or routers can add their own fees. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
+                    <p>Swap ALGO for AETF after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.36% per swap on the AETF pools, and apps or routers can add their own fees. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
                 </div>
             </div>
             <div class="buy-section-action">
                 <a href="https://app.liquihog.com/swap?in=0&amp;out=3581842047" target="_blank" rel="noopener" class="btn-primary buy-aetf" aria-describedby="section-buy-note">Buy AETF</a>
-                <p class="buy-note" id="section-buy-note">Opens LiquiHog in a new tab. Routes through Pact, Tinyman and LiquiHog pools for the best price.</p>
+                <p class="buy-note" id="section-buy-note">Opens LiquiHog in a new tab. Routes across Algorand pools for the best price.</p>
             </div>
         </div>
     </section>
@@ -819,7 +818,7 @@
         <img src="img/aetf_logo.png" alt="AETF" style="width:48px;height:48px;border-radius:50%;margin-bottom:16px;">
         <div class="footer-links">
             <a href="https://allo.info/asset/3581842047" target="_blank">Allo.info</a>
-            <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" rel="noopener">Pact chart</a>
+            <a href="https://app.liquihog.com/asset/3581842047" target="_blank" rel="noopener">Chart</a>
             <a href="https://x.com/AetherisETF" target="_blank">Twitter/X</a>
             <a href="https://explorer.perawallet.app/asset/3581842047" target="_blank">Pera Explorer</a>
             <a href="https://algorand.co" target="_blank">Built on Algorand</a>
@@ -849,52 +848,52 @@
         const FOLKS_FASSET_EXCHANGE_SCALE = 1e14;
 
         // Precomputed application addresses (algosdk getApplicationAddress).
-        // Pact reserves are NOT held on the app account; they sit in a shared vault
+        // Pool reserves are NOT held on the app account; they sit in a shared vault
         // (app 3656084807) and are read from each pool's global state.
-        const PACT_USDC_APP = 3775940320;
-        const PACT_FUSDC_APP = 3776028497;
-        const PACT_HOG_APP = 3775943032;
-        const PACT_USDC_APP_ADDR = 'CJUH2QNDJMDY6MU7QL5SGY26YDDZRFPYEBX6COIDW5QVMDORXBTP676YDM';
-        const PACT_FUSDC_APP_ADDR = 'J7HSOAQNUSVJNVRFAAK3W6D3FMX3TR2IOS7LUIVHCP37FCNR77SCX3B5WQ';
-        const PACT_HOG_APP_ADDR = 'MQJDIG6PWLE3DGGVKJNNW2GORJOYWPFP3B46RFDVRWSPFDIGQYB4XQXDEE';
-        const PACT_VAULT_ADDR = '7FSDP27MVWXOUT55I2GNQIEF6OFDFWFJBD3GIZQ4VJHZHXCLFOG2X3PZGM';
+        const POOL_USDC_APP = 3775940320;
+        const POOL_FUSDC_APP = 3776028497;
+        const POOL_HOG_APP = 3775943032;
+        const POOL_USDC_APP_ADDR = 'CJUH2QNDJMDY6MU7QL5SGY26YDDZRFPYEBX6COIDW5QVMDORXBTP676YDM';
+        const POOL_FUSDC_APP_ADDR = 'J7HSOAQNUSVJNVRFAAK3W6D3FMX3TR2IOS7LUIVHCP37FCNR77SCX3B5WQ';
+        const POOL_HOG_APP_ADDR = 'MQJDIG6PWLE3DGGVKJNNW2GORJOYWPFP3B46RFDVRWSPFDIGQYB4XQXDEE';
+        const POOL_VAULT_ADDR = '7FSDP27MVWXOUT55I2GNQIEF6OFDFWFJBD3GIZQ4VJHZHXCLFOG2X3PZGM';
         const STAMM_USDC_ADDR = 'N5P3VV6Z7XLEFRU6CARA6CHQHH53PZQ3L4ICMVHGVIGRHL6MDHTWETMCIU';
         const STAMM_FUSDC_ADDR = 'XZVKRXQKZWPZ6LHJQ4KIUVP4PB3EWJ5NQ32ZPV3SOI5GP5I5IK6ESP7S4Q';
         const STAMM_HOG_ADDR = 'CLZEQ5JP6OZWBNVHOTYIWGEMRDVYVRPIAC7WLTF4JZWEOTSHSXRW4FRA34';
 
-        // Live AETF liquidity (Pact), as of 21 Dec 2026: three Pact pools.
-        // Pact reserves are read from each pool application's global state.
-        const PACT_XALGO_APP = 3776005338;
+        // Live AETF liquidity, as of 21 Dec 2026: three Algorand liquidity pools.
+        // Pool reserves are read from each pool application's global state.
+        const POOL_XALGO_APP = 3776005338;
         const XALGO_ID = 1134696561;
         const MIN_POOL_TVL_USD = 1000; // pools under $1,000 are ignored (dust)
         const AETF_POOLS = [
-            { key: 'fusdc-pact', pair: 'fusdc', dex: 'Pact', kind: 'pact-app', appId: PACT_FUSDC_APP, backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'hog-pact', pair: 'hog', dex: 'Pact', kind: 'pact-app', appId: PACT_HOG_APP, backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'xalgo-pact', pair: 'xalgo', dex: 'Pact', kind: 'pact-app', appId: PACT_XALGO_APP, backingId: XALGO_ID, backingDecimals: 6, backingPriceUsd: null }
+            { key: 'fusdc-pool', pair: 'fusdc', dex: 'Algorand', kind: 'shared-vault-app', appId: POOL_FUSDC_APP, backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
+            { key: 'hog-pool', pair: 'hog', dex: 'Algorand', kind: 'shared-vault-app', appId: POOL_HOG_APP, backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null },
+            { key: 'xalgo-pool', pair: 'xalgo', dex: 'Algorand', kind: 'shared-vault-app', appId: POOL_XALGO_APP, backingId: XALGO_ID, backingDecimals: 6, backingPriceUsd: null }
         ];
 
         const POOL_COLORS = { fusdc: '#1d9dd8', hog: '#ff6b8a', xalgo: '#7c6cf0' };
         const POOL_NAMES = { fusdc: 'fUSDC', hog: 'HOG', xalgo: 'xALGO' };
 
-        // External holders exclude project wallets, current pool accounts, the Pact vault,
-        // and leftover legacy Tinyman pool accounts.
+        // External holders exclude project wallets, current pool accounts, the shared pool vault,
+        // and leftover legacy pool accounts.
         const EXCLUDED_HOLDER_ADDRS = new Set([
             'T77MFFTY4IUNMMJ47NS4C5RBWZFRE3UVPU7KVHCDPVJGHZVUDAKB7DCNRM', // ASA creator
             '5LEDUTOGIWSMD2MZW4FIYJ2W3KZU262H2K3F7R2BBQNMHUYNDFHEA77UJQ', // ASA manager and reserve
-            'P3OYRTHNLAL6E6IKVOGKHKQBUCKC2W3JHCL3ITYI2OULSXC6QQTJOONITA', // USDC Tinyman
-            '335Y6EWBEI3FSNWYDWRP2IBNEZ4TRJA7MNHXSRMGRGCI7U5KDNWFFYP27M', // fUSDC Tinyman
-            'ADOOSJ75C4OMUCAMFRP2HKSH46MNGX5U5I753LEQSQ56UKQQLRJIU6KHMM', // HOG Tinyman
-            PACT_USDC_APP_ADDR,
-            PACT_FUSDC_APP_ADDR,
-            PACT_HOG_APP_ADDR,
-            'BFL3MYHMTUSWPC4JQXC6YLUXMVCQRJRDV4XQHVXJSEYEH4A4EGRGMFDFTU', // xALGO Pact pool app 3776005338
-            PACT_VAULT_ADDR, // Pact shared vault, app 3656084807
+            'P3OYRTHNLAL6E6IKVOGKHKQBUCKC2W3JHCL3ITYI2OULSXC6QQTJOONITA', // USDC legacy
+            '335Y6EWBEI3FSNWYDWRP2IBNEZ4TRJA7MNHXSRMGRGCI7U5KDNWFFYP27M', // fUSDC legacy
+            'ADOOSJ75C4OMUCAMFRP2HKSH46MNGX5U5I753LEQSQ56UKQQLRJIU6KHMM', // HOG legacy
+            POOL_USDC_APP_ADDR,
+            POOL_FUSDC_APP_ADDR,
+            POOL_HOG_APP_ADDR,
+            'BFL3MYHMTUSWPC4JQXC6YLUXMVCQRJRDV4XQHVXJSEYEH4A4EGRGMFDFTU', // xALGO pool pool app 3776005338
+            POOL_VAULT_ADDR, // pool shared vault, app 3656084807
             STAMM_USDC_ADDR,
             STAMM_FUSDC_ADDR,
             STAMM_HOG_ADDR,
-            'ILLRU7CX5BAFWAVYVD7PY5ETZ2QW524T4J6S4VA4Y77KEBUXBJHZRWY3YE', // legacy Tinyman pool
-            'WOQ3X6SRKXTJMJIQ7YSW5YE72MZLM5ZRTCPXQQMTFCR64SUHCXSUSD6JPY', // legacy Tinyman pool
-            'WY6CEMU74RDFHCMIOQXQ3VDPC4CHQOF3LODDGZAYVV5CCTL43G5UTR27CI', // legacy Tinyman pool
+            'ILLRU7CX5BAFWAVYVD7PY5ETZ2QW524T4J6S4VA4Y77KEBUXBJHZRWY3YE', // legacy legacy pool
+            'WOQ3X6SRKXTJMJIQ7YSW5YE72MZLM5ZRTCPXQQMTFCR64SUHCXSUSD6JPY', // legacy legacy pool
+            'WY6CEMU74RDFHCMIOQXQ3VDPC4CHQOF3LODDGZAYVV5CCTL43G5UTR27CI', // legacy legacy pool
             'X3ZUQK6INKP24G5M3E25ONHDX3MCUGCLJUJJIM7BI43LUSFJN4KB5O6USA', // old LiquiHog STAMM v2 AETF/HOG pool
             'SMFKWPZNC6HV5NF3HQMYULQJDHAUK36DPHKOLJGISMMSPWMEQSBI7L5754', // old LiquiHog STAMM v2 AETF/fUSDC pool
             'LQUIPIHZXSIE66VEF6DL34SNXNWOVTCGZKUXMO7MYU4IQTNN7MZESYWJH4', // old LiquiHog STAMM FOLKS/AETF pool
@@ -976,9 +975,9 @@
             return { aetf, backing };
         }
 
-        async function getPactReserves(pool) {
+        async function getAppPoolReserves(pool) {
             const res = await fetch(`${INDEXER}/v2/applications/${pool.appId}`);
-            if (!res.ok) throw new Error('Pact app fetch failed');
+            if (!res.ok) throw new Error('Pool app fetch failed');
             const data = await res.json();
             const app = data.application || data;
             const gs = (app.params && app.params['global-state']) || [];
@@ -1000,7 +999,7 @@
 
         async function getPoolBalances(pool) {
             try {
-                if (pool.kind === 'pact-app') return await getPactReserves(pool);
+                if (pool.kind === 'shared-vault-app') return await getAppPoolReserves(pool);
                 return await getAccountBalances(pool.poolAddr, pool.backingId, pool.backingDecimals);
             } catch (e) {
                 console.warn('Pool fetch failed', pool.key, e);
@@ -1023,7 +1022,7 @@
             });
             const donut = document.getElementById('donutChart');
             if (donut) donut.innerHTML = '<circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="16" opacity="0.35"/>';
-            ['hogTotalHeld', 'hogPriceLine', 'hogVenuePact', 'hogSharePact'].forEach(id => {
+            ['hogTotalHeld', 'hogPriceLine', 'hogVenuePools', 'hogSharePools'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el) {
                     el.textContent = '';
@@ -1049,15 +1048,15 @@
                     if (pool.pair === 'fusdc') pool.backingPriceUsd = fusdcPriceUsd;
                 });
 
-                // Pool-implied AETF dollar mark from the Pact AETF/fUSDC pool (app 3776028497):
+                // Pool-implied AETF dollar mark from the AETF/fUSDC pool (app 3776028497):
                 // fUSDC reserve * live fUSDC price / AETF reserve.
-                // The Pact fUSDC pool is ignored if it holds under $1,000 (dust).
-                // No fallback to old Tinyman or USDC pools, which now hold only dust.
+                // The AETF/fUSDC pool is ignored if it holds under $1,000 (dust).
+                // No fallback to old pools or USDC pools, which now hold only dust.
                 // This is not an independent NAV or fixed redemption value.
                 let aetfPrice = null;
                 allBalances.forEach((bal, i) => {
                     const pool = AETF_POOLS[i];
-                    if (pool.key === 'fusdc-pact' && bal.aetf > 0 && bal.backing > 0 && fusdcPriceUsd > 0) {
+                    if (pool.key === 'fusdc-pool' && bal.aetf > 0 && bal.backing > 0 && fusdcPriceUsd > 0) {
                         const poolTvl = 2 * bal.backing * fusdcPriceUsd;
                         if (poolTvl >= MIN_POOL_TVL_USD) {
                             aetfPrice = (bal.backing * fusdcPriceUsd) / bal.aetf;
@@ -1069,14 +1068,14 @@
                     return;
                 }
                 const navLabel = document.getElementById('statNavLabel');
-                if (navLabel) navLabel.textContent = 'Pact AETF/fUSDC pool mark';
+                if (navLabel) navLabel.textContent = 'AETF/fUSDC pool mark';
                 document.getElementById('dataError')?.remove();
 
                 document.getElementById('livePrice').textContent = '$' + aetfPrice.toFixed(4);
 
                 let totalTvl = 0;
                 const pairTvl = { fusdc: 0, hog: 0, xalgo: 0 };
-                let hogPact = 0;
+                let hogPoolAmount = 0;
                 let hogAetf = 0;
                 let hogQty = 0;
 
@@ -1094,7 +1093,7 @@
                     if (pool.pair === 'hog') {
                         hogAetf += bal.aetf;
                         hogQty += bal.backing;
-                        hogPact += bal.backing;
+                        hogPoolAmount += bal.backing;
                     }
                 });
 
@@ -1102,7 +1101,7 @@
                 if (tvlEl) tvlEl.textContent = '$' + Math.round(totalTvl).toLocaleString('en-US');
 
                 const hogUsd = (aetfPrice > 0 && hogQty > 0) ? (aetfPrice * hogAetf / hogQty) : null;
-                updateHogLive({ pact: hogPact, total: hogQty, hogUsd, aetfPrice, markOk: true });
+                updateHogLive({ poolAmount: hogPoolAmount, total: hogQty, hogUsd, aetfPrice, markOk: true });
 
                 const circumference = 2 * Math.PI * 52;
                 let donutSegments = '';
@@ -1195,12 +1194,12 @@
             const today = utcToday();
             const row = {
                 date: today,
-                hog_tinyman: 0,
-                hog_pact: live.pact,
+                hog_escrow: 0,
+                hog_shared_vault: live.poolAmount,
                 hog_stamm: 0,
                 hog_total: live.total,
                 hog_usd: live.hogUsd,
-                venues: ['pact'],
+                venues: ['shared-vault'],
                 observed: true
             };
             const last = daily[daily.length - 1];
@@ -1233,7 +1232,7 @@
                     ? ('Pool-implied HOG mark $' + live.hogUsd.toFixed(4))
                     : '';
             }
-            setVenue('hogVenuePact', 'hogSharePact', live.pact, live.total);
+            setVenue('hogVenuePools', 'hogSharePools', live.poolAmount, live.total);
 
             if (hogChart && hogHistoryPayload && live.hogUsd != null) {
                 const daily = upsertToday(hogHistoryPayload.daily.slice(), live);

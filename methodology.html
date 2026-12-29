@@ -98,19 +98,19 @@
         <h2>Data sources</h2>
         <ul>
             <li>Algorand indexer (AlgoNode public endpoint, <code>mainnet-idx.algonode.cloud</code>) for application state and asset balances.</li>
-            <li>Pact pool applications: fUSDC/AETF 3776028497, HOG/AETF 3775943032, xALGO/AETF 3776005338. Reserves are read from each pool's global state (<code>reserve_a</code>, <code>reserve_b</code>).</li>
+            <li>Pool applications: fUSDC/AETF 3776028497, HOG/AETF 3775943032, xALGO/AETF 3776005338. Reserves are read from each pool's global state (<code>reserve_a</code>, <code>reserve_b</code>).</li>
             <li>Folks Finance USDC lending pool (app 971372237) for the live fUSDC price, from its accrued deposit interest index.</li>
         </ul>
         <h2>AETF pool-implied mark</h2>
-        <p>AETF mark = fUSDC reserve of the Pact AETF/fUSDC pool &times; live Folks fUSDC price &divide; AETF reserve of that pool. There is no fallback to older Tinyman or USDC pools, which now hold only dust. If the Pact fUSDC pool holds under $1,000, the live figures are shown as unavailable instead of a stale price.</p>
+        <p>AETF mark = fUSDC reserve of the AETF/fUSDC pool &times; live Folks fUSDC price &divide; AETF reserve of that pool. There is no fallback to older pools or USDC pools, which now hold only dust. If the AETF/fUSDC pool holds under $1,000, the live figures are shown as unavailable instead of a stale price.</p>
         <h2>Pool-implied marked TVL and composition</h2>
-        <p>For each Pact pool, TVL = AETF reserve &times; AETF mark + backing reserve &times; backing price. The HOG and xALGO backing prices are implied by each pool's own reserve ratio against the AETF mark. Pools under $1,000 are ignored. Composition is each pool's share of total TVL.</p>
+        <p>For each pool, TVL = AETF reserve &times; AETF mark + backing reserve &times; backing price. The HOG and xALGO backing prices are implied by each pool's own reserve ratio against the AETF mark. Pools under $1,000 are ignored. Composition is each pool's share of total TVL.</p>
         <h2>Fixed-supply implied value</h2>
         <p>AETF mark &times; 10,000 (the fixed supply). It is a marked value, not a market capitalization from exchange trades.</p>
         <h2>External wallets holding AETF</h2>
-        <p>Count of addresses with any AETF balance above zero, excluding the ASA creator, the manager and reserve address, current and past pool accounts, and the Pact vault. Wallets holding dust are included.</p>
+        <p>Count of addresses with any AETF balance above zero, excluding the ASA creator, the manager and reserve address, current and past pool accounts, and the shared pool vault. Wallets holding dust are included.</p>
         <h2>HOG held and HOG history</h2>
-        <p>HOG held is the HOG reserve of the Pact AETF/HOG pool. The pool-implied HOG mark = AETF mark &times; AETF reserve &divide; HOG reserve of that pool. The history chart uses daily end-of-day reserves (UTC) reconstructed from indexer records of earlier AETF/HOG pool accounts and Pact application state. No points are interpolated.</p>
+        <p>HOG held is the HOG reserve of the AETF/HOG pool. The pool-implied HOG mark = AETF mark &times; AETF reserve &divide; HOG reserve of that pool. The history chart uses daily end-of-day reserves (UTC) reconstructed from indexer records of earlier AETF/HOG pool accounts and pool application state. No points are interpolated.</p>
         <h2>Limits</h2>
         <p>Pool-implied marks depend on pool depth and can be moved by trades. They are not an independent NAV, an oracle price, or a redemption price.</p>
     </div>
