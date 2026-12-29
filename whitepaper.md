@@ -187,7 +187,7 @@ AETF is not a registered security, investment fund, or financial product. It is 
 ## 10. Links
 
 - **Website**: [aetherisetf.com](https://aetherisetf.com)
-- **Pact**: [Buy AETF](https://app.pact.fi/analytics/tokens/3581842047)
+- **LiquiHog**: [Buy AETF](https://app.liquihog.com/swap?in=0&out=3581842047). Routes through Pact, Tinyman and LiquiHog pools for the best price.
 - **Twitter**: [@AetherisETF](https://x.com/AetherisETF)
 - **Algorand Explorer**: [ASA 3581842047](https://explorer.perawallet.app/asset/3581842047/)
 

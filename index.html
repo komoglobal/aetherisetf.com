@@ -514,6 +514,37 @@
             .hog-venue.hog-venue-lead .hog-venue-name { font-size: 15px; }
             .hog-chart-wrap { height: 250px; }
         }
+        /* Buy AETF */
+        .buy-aetf, .hero-buttons .btn-primary.buy-aetf {
+            display: inline-flex; align-items: center; justify-content: center;
+            min-height: 48px; max-width: 100%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: var(--bg); text-shadow: none; line-height: 1.3;
+        }
+        .buy-aetf:focus-visible, #buy .steps a:focus-visible {
+            outline: 3px solid var(--text); outline-offset: 4px;
+        }
+        .buy-note, .hero .buy-note {
+            font-size: 14px; color: #aab6cf; line-height: 1.6;
+            max-width: 700px; margin: 14px auto 0; text-wrap: balance;
+        }
+                .hero-buttons { align-items: stretch; }
+        @media (max-width: 768px) {
+            .hero-buttons { align-items: center; }
+        }
+.buy-section-action { margin-top: 32px; text-align: center; }
+        .buy-section-action .btn-primary { position: relative; }
+        .nav-buttons a.nav-cta.pact-chart {
+            background: transparent; color: var(--text);
+            border: 1px solid var(--border); box-shadow: none;
+            white-space: nowrap; min-height: 44px;
+        }
+        .nav-buttons a.nav-cta.pact-chart:hover {
+            border-color: var(--accent); color: var(--accent); box-shadow: none;
+        }
+        @media (max-width: 768px) {
+            .buy-section-action .buy-aetf { width: 100%; max-width: 360px; }
+        }
     </style>
     <script type="application/ld+json">
 {
@@ -561,7 +592,7 @@
                 <a href="whitepaper.html">Whitepaper</a>
             </div>
             <div class="nav-buttons">
-                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" class="nav-cta legacybtn pact"><img src="img/pact.png" alt="">Pact</a>
+                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" rel="noopener" class="nav-cta pact-chart"><img src="img/pact.png" alt="">Pact chart</a>
             </div>
         </div>
     </nav>
@@ -596,9 +627,10 @@
             <h1><span>On-Chain Token&nbsp;Pool</span><br>on Algorand</h1>
             <p>One token. AETF provides liquidity in fUSDC, HOG, and xALGO on Pact, with pool balances and a pool-implied dollar mark visible on-chain.</p>
             <div class="hero-buttons">
-                <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" class="btn-primary legacybtn pact" style="display:inline-flex;align-items:center;gap:8px;"><img src="img/pact.png" alt="" style="width:20px;height:20px;border-radius:4px;">Buy on Pact</a>
+                <a href="https://app.liquihog.com/swap?in=0&amp;out=3581842047" target="_blank" rel="noopener" class="btn-primary buy-aetf" aria-describedby="hero-buy-note">Buy AETF</a>
                 <a href="#pools" class="btn-secondary">Learn More</a>
             </div>
+            <p class="buy-note" id="hero-buy-note">Opens LiquiHog in a new tab. Routes through Pact, Tinyman and LiquiHog pools for the best price.</p>
             <div class="contract-box" onclick="navigator.clipboard.writeText('3581842047');this.querySelector('.copy').textContent='Copied!'">
                 <code>ASA: 3581842047</code>
                 <span class="copy">Copy</span>
@@ -761,20 +793,24 @@
         <div class="section-inner" style="text-align:center;">
             <div class="section-label">Get Started</div>
             <h2 class="section-title">How to Buy $AETF</h2>
-            <div class="section-desc" style="margin-left:auto;margin-right:auto;">Three simple steps to trade AETF through a public Algorand liquidity market.</div>
+            <div class="section-desc" style="margin-left:auto;margin-right:auto;">Three simple steps to buy AETF through LiquiHog on Algorand.</div>
             <div class="steps">
                 <div class="step">
                     <h3>Get an Algorand Wallet</h3>
                     <p>Download Pera Wallet (iOS/Android) or use any Algorand-compatible wallet. Fund it with ALGO.</p>
                 </div>
                 <div class="step">
-                    <h3>Go to a DEX</h3>
-                    <p>Visit <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" style="color:var(--accent)">Pact</a> and connect your wallet. Search for AETF (ASA <span style="white-space:nowrap">358&#8203;184&#8203;2047</span>).</p>
+                    <h3>Open LiquiHog</h3>
+                    <p>Open <a href="https://app.liquihog.com/swap?in=0&amp;out=3581842047" target="_blank" rel="noopener" style="color:var(--accent)">LiquiHog</a> and connect your wallet. The swap opens with ALGO and AETF preselected. Confirm you are receiving AETF (ASA <span style="white-space:nowrap">358&#8203;184&#8203;2047</span>).</p>
                 </div>
                 <div class="step">
                     <h3>Swap for $AETF</h3>
-                    <p>Swap through a public route after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.36% per swap on the Pact AETF pools, and apps or routers can add their own fees. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
+                    <p>Swap ALGO for AETF after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.36% per swap on the Pact AETF pools, and apps or routers can add their own fees. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
                 </div>
+            </div>
+            <div class="buy-section-action">
+                <a href="https://app.liquihog.com/swap?in=0&amp;out=3581842047" target="_blank" rel="noopener" class="btn-primary buy-aetf" aria-describedby="section-buy-note">Buy AETF</a>
+                <p class="buy-note" id="section-buy-note">Opens LiquiHog in a new tab. Routes through Pact, Tinyman and LiquiHog pools for the best price.</p>
             </div>
         </div>
     </section>
@@ -783,7 +819,7 @@
         <img src="img/aetf_logo.png" alt="AETF" style="width:48px;height:48px;border-radius:50%;margin-bottom:16px;">
         <div class="footer-links">
             <a href="https://allo.info/asset/3581842047" target="_blank">Allo.info</a>
-            <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank">Pact</a>
+            <a href="https://app.pact.fi/analytics/tokens/3581842047" target="_blank" rel="noopener">Pact chart</a>
             <a href="https://x.com/AetherisETF" target="_blank">Twitter/X</a>
             <a href="https://explorer.perawallet.app/asset/3581842047" target="_blank">Pera Explorer</a>
             <a href="https://algorand.co" target="_blank">Built on Algorand</a>
