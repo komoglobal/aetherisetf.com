@@ -649,7 +649,7 @@
         </div>
         <div class="stat">
             <div class="stat-value loading" id="statNav">...</div>
-            <div class="stat-label" id="statNavLabel">AETF/fUSDC pool mark</div>
+            <div class="stat-label" id="statNavLabel">Weighted Algorand pool mark</div>
         </div>
         <div class="stat">
             <div class="stat-value loading" id="statHolders">...</div>
@@ -677,7 +677,7 @@
                     <img src="img/fusdc.png" alt="fUSDC" class="poolmix-logo">
                     <div class="poolmix-name">fUSDC</div>
                     <div class="poolmix-pct" id="pct-fusdc">...</div>
-                    <div class="poolmix-desc">Folks Finance interest-bearing USDC, held in the AETF/fUSDC pool. This pool is the reference for the AETF dollar mark. Part of this pool liquidity may earn variable lending yield from Folks. No APY or yield is promised.</div>
+                    <div class="poolmix-desc">Folks Finance interest-bearing USDC, held in AETF/fUSDC pools. These pools contribute to the AETF dollar mark. Part of this pool liquidity may earn variable lending yield from Folks. No APY or yield is promised.</div>
                 </div>
                 <div class="poolmix-card" data-asset="hog">
                     <img src="img/hog.png" alt="HOG" class="poolmix-logo">
@@ -704,7 +704,7 @@
                     <p>HOG is LiquiHog's liquidity token. AETF provides liquidity to HOG's own market: our pools buy HOG when it dips and sell into rises, building our HOG position over time.</p>
                     <p style="margin-top:14px;">AETF provides the stable side of HOG liquidity. When HOG dips, the pools buy HOG with AETF. When it rises, they sell. The public AETF/HOG pool on Algorand does this automatically as traders swap. Inventory also changes when liquidity is added or withdrawn. This is not a price-support promise, and it is not investment advice.</p>
                 </div>
-                <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the AETF/HOG pool</div>
+                <div style="display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--green);margin-bottom:32px;"><span style="width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;display:inline-block;"></span>Live HOG held in the AETF/HOG pools</div>
             </div>
             <div class="hog-live-grid">
                 <div class="hog-stat">
@@ -730,7 +730,7 @@
                     <canvas id="hogHistoryChart" aria-label="Daily HOG held in AETF/HOG pools and the pool-implied HOG dollar mark"></canvas>
                     <div class="hog-chart-empty" id="hogChartEmpty">Historical chart could not be loaded. Live pool figures above are still fetched on-chain when available.</div>
                 </div>
-                <p class="hog-chart-note">Daily end-of-day reserves, UTC, reconstructed from Algorand indexer records of the AETF/HOG pool accounts across the Algorand DEXs while they held liquidity, and pool application state. AETF moved liquidity between Algorand DEXs over time. The series starts on 31 May 2026, when the first AETF/HOG pool was created. Since 21 Dec 2026 most of the AETF/HOG liquidity has been in the DEX hosting the current pools. History through 20 Nov 2026 uses the earlier AETF/USDC pool mark, and from 21 Nov 2026 the HOG mark uses the AETF/fUSDC pool mark. The series runs through 27 Dec 2026 (UTC end of day), and the chart adds the current day from live pool reserves. Replay was checked against live balances on 11 Dec 2026, and the extension was checked against the earlier reconstruction. No points were interpolated. The near-empty print on 13-14 Jun 2026 is a liquidity withdrawal. Most of that liquidity was re-added on 15 Jun.</p>
+                <p class="hog-chart-note">Daily end-of-day reserves, UTC, reconstructed from Algorand indexer records of the AETF/HOG pool accounts and pool application state. AETF liquidity moved between Algorand DEXs over time. The series starts on 31 May 2026, when the first AETF/HOG pool was created. History through 20 Nov 2026 uses the earlier AETF/USDC pool mark, and from 21 Nov 2026 the HOG mark uses the AETF/fUSDC pool mark. The series runs through 28 Dec 2026 (UTC end of day), and the chart adds the current day from live pool reserves. Replay was checked against live balances on 11 Dec 2026, and the extension was checked against the earlier reconstruction. No points were interpolated. The near-empty print on 13-14 Jun 2026 is a liquidity withdrawal. Most of that liquidity was re-added on 15 Jun.</p>
             </div>
             <div class="hog-explain">
                 <div class="hog-explain-card">
@@ -744,7 +744,7 @@
                     <p>Traders buy HOG from the pools, paying with AETF. The pools are left holding less HOG.</p>
                 </div>
             </div>
-            <p class="hog-foot">The pool-implied HOG mark is AETF's fUSDC pool mark multiplied by the AETF/HOG reserve ratio in the AETF/HOG pool. AETF's own dollar mark can move. Past inventory changes do not guarantee future results.</p>
+            <p class="hog-foot">The pool-implied HOG mark combines the prices of all discovered AETF/HOG pools with at least $50 of liquidity, weighted by liquidity. AETF's own dollar mark can move. Past inventory changes do not guarantee future results.</p>
         </div>
     </section>
 
@@ -762,7 +762,7 @@
                 <div class="feature">
                     <div class="feature-icon">⚖️</div>
                     <h3>Publicly observable</h3>
-                    <p>Pool balances and transactions are visible on-chain. The AETF/fUSDC pool supplies a market route and dollar mark, not contractual redemption.</p>
+                    <p>Pool balances and transactions are visible on-chain. The AETF stable-asset pools supply market routes and a dollar mark, not contractual redemption.</p>
                 </div>
                 <div class="feature">
                     <div class="feature-icon">📊</div>
@@ -804,7 +804,7 @@
                 </div>
                 <div class="step">
                     <h3>Swap for $AETF</h3>
-                    <p>Swap ALGO for AETF after reviewing the live price, pool depth, fees, and slippage. Pool fee is 0.36% per swap on the AETF pools, and apps or routers can add their own fees. AETF is not directly redeemable from a protocol vault at a fixed price.</p>
+                    <p>Swap ALGO for AETF after reviewing the live price, pool depth, fees, and slippage. <span id="poolFeeDisclosure">Pool fees vary across the AETF pools, and apps or routers can add their own fees.</span> AETF is not directly redeemable from a protocol vault at a fixed price.</p>
                 </div>
             </div>
             <div class="buy-section-action">
@@ -835,6 +835,7 @@
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="pool-data.js"></script>
     <script>
         const INDEXER = 'https://mainnet-idx.algonode.cloud';
         const AETF_ID = 3581842047;
@@ -847,30 +848,8 @@
         const FOLKS_USDC_POOL_APP = 971372237;
         const FOLKS_FASSET_EXCHANGE_SCALE = 1e14;
 
-        // Precomputed application addresses (algosdk getApplicationAddress).
-        // Pool reserves are NOT held on the app account; they sit in a shared vault
-        // (app 3656084807) and are read from each pool's global state.
-        const POOL_USDC_APP = 3775940320;
-        const POOL_FUSDC_APP = 3776028497;
-        const POOL_HOG_APP = 3775943032;
-        const POOL_USDC_APP_ADDR = 'CJUH2QNDJMDY6MU7QL5SGY26YDDZRFPYEBX6COIDW5QVMDORXBTP676YDM';
-        const POOL_FUSDC_APP_ADDR = 'J7HSOAQNUSVJNVRFAAK3W6D3FMX3TR2IOS7LUIVHCP37FCNR77SCX3B5WQ';
-        const POOL_HOG_APP_ADDR = 'MQJDIG6PWLE3DGGVKJNNW2GORJOYWPFP3B46RFDVRWSPFDIGQYB4XQXDEE';
-        const POOL_VAULT_ADDR = '7FSDP27MVWXOUT55I2GNQIEF6OFDFWFJBD3GIZQ4VJHZHXCLFOG2X3PZGM';
-        const STAMM_USDC_ADDR = 'N5P3VV6Z7XLEFRU6CARA6CHQHH53PZQ3L4ICMVHGVIGRHL6MDHTWETMCIU';
-        const STAMM_FUSDC_ADDR = 'XZVKRXQKZWPZ6LHJQ4KIUVP4PB3EWJ5NQ32ZPV3SOI5GP5I5IK6ESP7S4Q';
-        const STAMM_HOG_ADDR = 'CLZEQ5JP6OZWBNVHOTYIWGEMRDVYVRPIAC7WLTF4JZWEOTSHSXRW4FRA34';
-
-        // Live AETF liquidity, as of 21 Dec 2026: three Algorand liquidity pools.
-        // Pool reserves are read from each pool application's global state.
-        const POOL_XALGO_APP = 3776005338;
         const XALGO_ID = 1134696561;
-        const MIN_POOL_TVL_USD = 1000; // pools under $1,000 are ignored (dust)
-        const AETF_POOLS = [
-            { key: 'fusdc-pool', pair: 'fusdc', dex: 'Algorand', kind: 'shared-vault-app', appId: POOL_FUSDC_APP, backingId: FUSDC_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'hog-pool', pair: 'hog', dex: 'Algorand', kind: 'shared-vault-app', appId: POOL_HOG_APP, backingId: HOG_ID, backingDecimals: 6, backingPriceUsd: null },
-            { key: 'xalgo-pool', pair: 'xalgo', dex: 'Algorand', kind: 'shared-vault-app', appId: POOL_XALGO_APP, backingId: XALGO_ID, backingDecimals: 6, backingPriceUsd: null }
-        ];
+        let discoveredPoolAddresses = new Set();
 
         const POOL_COLORS = { fusdc: '#1d9dd8', hog: '#ff6b8a', xalgo: '#7c6cf0' };
         const POOL_NAMES = { fusdc: 'fUSDC', hog: 'HOG', xalgo: 'xALGO' };
@@ -883,17 +862,17 @@
             'P3OYRTHNLAL6E6IKVOGKHKQBUCKC2W3JHCL3ITYI2OULSXC6QQTJOONITA', // USDC legacy
             '335Y6EWBEI3FSNWYDWRP2IBNEZ4TRJA7MNHXSRMGRGCI7U5KDNWFFYP27M', // fUSDC legacy
             'ADOOSJ75C4OMUCAMFRP2HKSH46MNGX5U5I753LEQSQ56UKQQLRJIU6KHMM', // HOG legacy
-            POOL_USDC_APP_ADDR,
-            POOL_FUSDC_APP_ADDR,
-            POOL_HOG_APP_ADDR,
-            'BFL3MYHMTUSWPC4JQXC6YLUXMVCQRJRDV4XQHVXJSEYEH4A4EGRGMFDFTU', // xALGO pool pool app 3776005338
-            POOL_VAULT_ADDR, // pool shared vault, app 3656084807
-            STAMM_USDC_ADDR,
-            STAMM_FUSDC_ADDR,
-            STAMM_HOG_ADDR,
-            'ILLRU7CX5BAFWAVYVD7PY5ETZ2QW524T4J6S4VA4Y77KEBUXBJHZRWY3YE', // legacy legacy pool
-            'WOQ3X6SRKXTJMJIQ7YSW5YE72MZLM5ZRTCPXQQMTFCR64SUHCXSUSD6JPY', // legacy legacy pool
-            'WY6CEMU74RDFHCMIOQXQ3VDPC4CHQOF3LODDGZAYVV5CCTL43G5UTR27CI', // legacy legacy pool
+            'CJUH2QNDJMDY6MU7QL5SGY26YDDZRFPYEBX6COIDW5QVMDORXBTP676YDM',
+            'J7HSOAQNUSVJNVRFAAK3W6D3FMX3TR2IOS7LUIVHCP37FCNR77SCX3B5WQ',
+            'MQJDIG6PWLE3DGGVKJNNW2GORJOYWPFP3B46RFDVRWSPFDIGQYB4XQXDEE',
+            'BFL3MYHMTUSWPC4JQXC6YLUXMVCQRJRDV4XQHVXJSEYEH4A4EGRGMFDFTU', // xALGO pool app 3776005338
+            '7FSDP27MVWXOUT55I2GNQIEF6OFDFWFJBD3GIZQ4VJHZHXCLFOG2X3PZGM', // pool shared vault, app 3656084807
+            'N5P3VV6Z7XLEFRU6CARA6CHQHH53PZQ3L4ICMVHGVIGRHL6MDHTWETMCIU',
+            'XZVKRXQKZWPZ6LHJQ4KIUVP4PB3EWJ5NQ32ZPV3SOI5GP5I5IK6ESP7S4Q',
+            'CLZEQ5JP6OZWBNVHOTYIWGEMRDVYVRPIAC7WLTF4JZWEOTSHSXRW4FRA34',
+            'ILLRU7CX5BAFWAVYVD7PY5ETZ2QW524T4J6S4VA4Y77KEBUXBJHZRWY3YE', // legacy pool
+            'WOQ3X6SRKXTJMJIQ7YSW5YE72MZLM5ZRTCPXQQMTFCR64SUHCXSUSD6JPY', // legacy pool
+            'WY6CEMU74RDFHCMIOQXQ3VDPC4CHQOF3LODDGZAYVV5CCTL43G5UTR27CI', // legacy pool
             'X3ZUQK6INKP24G5M3E25ONHDX3MCUGCLJUJJIM7BI43LUSFJN4KB5O6USA', // old LiquiHog STAMM v2 AETF/HOG pool
             'SMFKWPZNC6HV5NF3HQMYULQJDHAUK36DPHKOLJGISMMSPWMEQSBI7L5754', // old LiquiHog STAMM v2 AETF/fUSDC pool
             'LQUIPIHZXSIE66VEF6DL34SNXNWOVTCGZKUXMO7MYU4IQTNN7MZESYWJH4', // old LiquiHog STAMM FOLKS/AETF pool
@@ -960,53 +939,6 @@
             return price;
         }
 
-        async function getAccountBalances(poolAddr, backingId, backingDecimals) {
-            const res = await fetch(`${INDEXER}/v2/accounts/${poolAddr}`);
-            if (!res.ok) throw new Error('account fetch failed');
-            const data = await res.json();
-            const acct = data.account || data;
-            const divAetf = 1e6;
-            const divBack = Math.pow(10, backingDecimals || 6);
-            let aetf = 0, backing = 0;
-            for (const a of (acct.assets || [])) {
-                if (a['asset-id'] === AETF_ID) aetf = a.amount / divAetf;
-                if (a['asset-id'] === backingId) backing = a.amount / divBack;
-            }
-            return { aetf, backing };
-        }
-
-        async function getAppPoolReserves(pool) {
-            const res = await fetch(`${INDEXER}/v2/applications/${pool.appId}`);
-            if (!res.ok) throw new Error('Pool app fetch failed');
-            const data = await res.json();
-            const app = data.application || data;
-            const gs = (app.params && app.params['global-state']) || [];
-            const state = {};
-            for (const item of gs) {
-                const key = decodeStateKey(item.key);
-                const val = item.value || {};
-                if (val.uint !== undefined) state[key] = val.uint;
-            }
-            const divAetf = 1e6;
-            const divBack = Math.pow(10, pool.backingDecimals || 6);
-            let aetf = 0, backing = 0;
-            if (state.asset_a === AETF_ID) aetf = (state.reserve_a || 0) / divAetf;
-            if (state.asset_b === AETF_ID) aetf = (state.reserve_b || 0) / divAetf;
-            if (state.asset_a === pool.backingId) backing = (state.reserve_a || 0) / divBack;
-            if (state.asset_b === pool.backingId) backing = (state.reserve_b || 0) / divBack;
-            return { aetf, backing };
-        }
-
-        async function getPoolBalances(pool) {
-            try {
-                if (pool.kind === 'shared-vault-app') return await getAppPoolReserves(pool);
-                return await getAccountBalances(pool.poolAddr, pool.backingId, pool.backingDecimals);
-            } catch (e) {
-                console.warn('Pool fetch failed', pool.key, e);
-                throw e;
-            }
-        }
-
         function clearLiveFigures() {
             const price = document.getElementById('livePrice');
             if (price) price.textContent = '';
@@ -1038,75 +970,86 @@
             }
         }
 
+        let liveUpdateRunning = false;
         async function updateLiveData() {
+            if (liveUpdateRunning) return;
+            liveUpdateRunning = true;
             try {
-                const [fusdcPriceUsd, allBalances] = await Promise.all([
+                const [fusdcPriceUsd, discovery] = await Promise.all([
                     getFolksFusdcPriceUsd(),
-                    Promise.all(AETF_POOLS.map(getPoolBalances))
+                    AETFPoolData.discover()
                 ]);
-                AETF_POOLS.forEach(pool => {
-                    if (pool.pair === 'fusdc') pool.backingPriceUsd = fusdcPriceUsd;
-                });
-
-                // Pool-implied AETF dollar mark from the AETF/fUSDC pool (app 3776028497):
-                // fUSDC reserve * live fUSDC price / AETF reserve.
-                // The AETF/fUSDC pool is ignored if it holds under $1,000 (dust).
-                // No fallback to old pools or USDC pools, which now hold only dust.
-                // This is not an independent NAV or fixed redemption value.
-                let aetfPrice = null;
-                allBalances.forEach((bal, i) => {
-                    const pool = AETF_POOLS[i];
-                    if (pool.key === 'fusdc-pool' && bal.aetf > 0 && bal.backing > 0 && fusdcPriceUsd > 0) {
-                        const poolTvl = 2 * bal.backing * fusdcPriceUsd;
-                        if (poolTvl >= MIN_POOL_TVL_USD) {
-                            aetfPrice = (bal.backing * fusdcPriceUsd) / bal.aetf;
-                        }
-                    }
-                });
+                discoveredPoolAddresses = new Set([AETFPoolData.SHARED_VAULT, ...discovery.pools.map(p => p.address).filter(Boolean)]);
+                const aggregate = AETFPoolData.aggregate(discovery.pools, fusdcPriceUsd);
+                window.aetfLiveData = aggregate;
+                const aetfPrice = aggregate.price;
                 if (!(aetfPrice > 0) || !isFinite(aetfPrice)) {
                     clearLiveFigures();
                     return;
                 }
                 const navLabel = document.getElementById('statNavLabel');
-                if (navLabel) navLabel.textContent = 'AETF/fUSDC pool mark';
+                if (navLabel) navLabel.textContent = 'Weighted Algorand pool mark';
                 document.getElementById('dataError')?.remove();
 
                 document.getElementById('livePrice').textContent = '$' + aetfPrice.toFixed(4);
 
-                let totalTvl = 0;
+                const totalTvl = aggregate.totalTvl;
                 const pairTvl = { fusdc: 0, hog: 0, xalgo: 0 };
-                let hogPoolAmount = 0;
-                let hogAetf = 0;
-                let hogQty = 0;
-
-                AETF_POOLS.forEach((pool, i) => {
-                    const bal = allBalances[i];
-                    if (!(bal.aetf > 0) || !(bal.backing > 0)) return;
-                    const aetfSideUsd = bal.aetf * aetfPrice;
-                    const backingPriceUsd = pool.backingPriceUsd != null
-                        ? pool.backingPriceUsd
-                        : (aetfSideUsd / bal.backing);
-                    const tvl = aetfSideUsd + (bal.backing * backingPriceUsd);
-                    if (!(tvl >= MIN_POOL_TVL_USD)) return; // ignore dust pools under $1,000
-                    totalTvl += tvl;
-                    if (pairTvl[pool.pair] !== undefined) pairTvl[pool.pair] += tvl;
-                    if (pool.pair === 'hog') {
-                        hogAetf += bal.aetf;
-                        hogQty += bal.backing;
-                        hogPoolAmount += bal.backing;
+                document.querySelectorAll('[data-generated-pool]').forEach(el => el.remove());
+                for (const [key, pair] of Object.entries(aggregate.pairs)) {
+                    if (Object.prototype.hasOwnProperty.call(pairTvl, key)) {
+                        pairTvl[key] = pair.tvl;
+                    } else if (pair.tvl > 0) {
+                        pairTvl[key] = pair.tvl;
+                        POOL_COLORS[key] = '#94a3b8';
+                        const grid = document.querySelector('.poolmix-grid');
+                        if (grid) {
+                            const card = document.createElement('div');
+                            card.className = 'poolmix-card';
+                            card.dataset.asset = key;
+                            card.dataset.generatedPool = 'true';
+                            for (const [cls, value] of [
+                                ['poolmix-name', pair.symbol || ('ASA ' + pair.backingId)],
+                                ['poolmix-pct', (pair.tvl / totalTvl * 100).toFixed(1) + '%'],
+                                ['poolmix-desc', 'Held in public Algorand liquidity pools.']
+                            ]) {
+                                const el = document.createElement('div');
+                                el.className = cls;
+                                el.textContent = value;
+                                card.appendChild(el);
+                            }
+                            grid.appendChild(card);
+                        }
                     }
-                });
+                }
 
                 const tvlEl = document.getElementById('liveTvl');
                 if (tvlEl) tvlEl.textContent = '$' + Math.round(totalTvl).toLocaleString('en-US');
 
-                const hogUsd = (aetfPrice > 0 && hogQty > 0) ? (aetfPrice * hogAetf / hogQty) : null;
-                updateHogLive({ poolAmount: hogPoolAmount, total: hogQty, hogUsd, aetfPrice, markOk: true });
+                const feeEl = document.getElementById('poolFeeDisclosure');
+                if (feeEl) {
+                    const fees = aggregate.fees;
+                    const fmt = f => (f / 100).toFixed(2) + '%';
+                    feeEl.textContent = !fees.length
+                        ? 'Check the current pool fee before swapping.'
+                        : fees.length === 1
+                            ? 'Pool fee is ' + fmt(fees[0]) + ' per swap on the AETF pools, and apps or routers can add their own fees.'
+                            : 'Pool fees range from ' + fmt(fees[0]) + ' to ' + fmt(fees[fees.length - 1]) + ' per swap across the AETF pools, and apps or routers can add their own fees.';
+                }
+
+                const amounts = { escrow: 0, shared: 0, stamm: 0 };
+                for (const pool of aggregate.pools) {
+                    if (!pool.included || pool.backingId !== HOG_ID) continue;
+                    if (pool.kind === 'escrow') amounts.escrow += pool.backing;
+                    else if (pool.kind.startsWith('stamm')) amounts.stamm += pool.backing;
+                    else amounts.shared += pool.backing;
+                }
+                updateHogLive({ allPoolCount: aggregate.pools.filter(p => p.included).length, hogPoolCount: aggregate.pools.filter(p => p.included && p.backingId === HOG_ID).length, poolAmount: amounts.shared, escrow: amounts.escrow, stamm: amounts.stamm, total: aggregate.hog, hogUsd: aggregate.hogUsd, aetfPrice, markOk: true });
 
                 const circumference = 2 * Math.PI * 52;
                 let donutSegments = '';
                 let offset = 0;
-                const pairOrder = ['fusdc', 'hog', 'xalgo'];
+                const pairOrder = [...new Set(['fusdc', 'hog', 'xalgo', ...Object.keys(pairTvl)])];
                 for (const pair of pairOrder) {
                     const tvl = pairTvl[pair];
                     const pct = totalTvl > 0 ? (tvl / totalTvl * 100) : 0;
@@ -1164,7 +1107,7 @@
                         holderRows.push(...(holdData.balances || []));
                         nextToken = holdData['next-token'] || null;
                     } while (nextToken);
-                    const externalHolders = holderRows.filter(row => row.amount > 0 && !EXCLUDED_HOLDER_ADDRS.has(row.address));
+                    const externalHolders = holderRows.filter(row => row.amount > 0 && !EXCLUDED_HOLDER_ADDRS.has(row.address) && !discoveredPoolAddresses.has(row.address));
                     setStatValue('statHolders', externalHolders.length.toLocaleString());
                 } catch (holdErr) {
                     console.warn('Holder count fetch failed', holdErr);
@@ -1174,6 +1117,8 @@
             } catch(e) {
                 console.warn('Live data fetch failed', e);
                 clearLiveFigures();
+            } finally {
+                liveUpdateRunning = false;
             }
         }
         function formatHogAmt(n) {
@@ -1194,12 +1139,16 @@
             const today = utcToday();
             const row = {
                 date: today,
-                hog_escrow: 0,
+                hog_escrow: live.escrow || 0,
                 hog_shared_vault: live.poolAmount,
-                hog_stamm: 0,
+                hog_stamm: live.stamm || 0,
                 hog_total: live.total,
                 hog_usd: live.hogUsd,
-                venues: ['shared-vault'],
+                venues: [
+                    ...(live.escrow > 0 ? ['escrow'] : []),
+                    ...(live.poolAmount > 0 ? ['shared-vault'] : []),
+                    ...(live.stamm > 0 ? ['stamm-v2'] : [])
+                ],
                 observed: true
             };
             const last = daily[daily.length - 1];
@@ -1232,7 +1181,13 @@
                     ? ('Pool-implied HOG mark $' + live.hogUsd.toFixed(4))
                     : '';
             }
-            setVenue('hogVenuePools', 'hogSharePools', live.poolAmount, live.total);
+            const poolCountEl = document.getElementById('hogVenuePools');
+            const poolCountShare = document.getElementById('hogSharePools');
+            if (poolCountEl) {
+                poolCountEl.classList.remove('loading');
+                poolCountEl.textContent = live.allPoolCount + (live.allPoolCount === 1 ? ' pool' : ' pools');
+            }
+            if (poolCountShare) poolCountShare.textContent = live.hogPoolCount + ' paired with HOG, all pools at least $50';
 
             if (hogChart && hogHistoryPayload && live.hogUsd != null) {
                 const daily = upsertToday(hogHistoryPayload.daily.slice(), live);

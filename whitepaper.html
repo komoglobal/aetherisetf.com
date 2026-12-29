@@ -185,7 +185,7 @@
         </div>
 
         <h3>3.3 Price Discovery</h3>
-        <p>AETF's observable price is determined by trading across the public pools. The primary price reference is the AETF/fUSDC pool (app 3776028497), because fUSDC is a dollar-denominated, interest-bearing USDC asset. Pools holding under $1,000 are ignored. A pool-implied marked value can be calculated from the pool states, but it is not an independent NAV or a fixed redemption price.</p>
+        <p>AETF's observable price is determined by trading across the public pools. The primary price reference is the liquidity-weighted average across discovered AETF/fUSDC and AETF/USDC pools. Pools holding under $50 are ignored. A pool-implied marked value can be calculated from the pool states, but it is not an independent NAV or a fixed redemption price.</p>
 
         <!-- Risk Architecture -->
         <h2>4. Risk Architecture</h2>
@@ -194,7 +194,7 @@
         <h3>Dollar and lending-market counterparties</h3>
         <ul>
             <li><strong>xALGO pools</strong>: Provide the public AETF/xALGO market on Algorand. xALGO follows the ALGO price, so ALGO moves affect this sleeve.</li>
-            <li><strong>fUSDC pools</strong>: fUSDC is Folks Finance interest-bearing USDC, so part of this liquidity earns lending yield. The AETF/fUSDC pool is the primary AETF price reference. Yield can vary, is not guaranteed, and is not stated here as an APY. These pools also carry Folks Finance protocol risk.</li>
+            <li><strong>fUSDC pools</strong>: fUSDC is Folks Finance interest-bearing USDC, so part of this liquidity earns lending yield. The AETF/fUSDC pools contribute to the AETF price reference. Yield can vary, is not guaranteed, and is not stated here as an APY. These pools also carry Folks Finance protocol risk.</li>
         </ul>
 
         <h3>DeFi exposure</h3>

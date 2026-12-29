@@ -17,7 +17,7 @@
  "method": "Daily last observed reserves, with unchanged end-of-day balances carried through days that had no reserve-changing transaction. HOG USD is the pool-implied mark: (AETF/USDC liquidity-weighted dollar mark) * (AETF in AETF/HOG pools) / (HOG in those pools). No interpolated prices or invented inventory. Days before a venue's first reserve snapshot are recorded as zero at that venue.",
  "range": {
   "first": "2026-05-31",
-  "last": "2026-12-27"
+  "last": "2026-12-28"
  },
  "venue_start_notes": {
   "escrow": "AETF/HOG escrow pool account first funded around 2026-05-31 / 2026-06-01 UTC (created-at-round 61714945).",
@@ -3198,6 +3198,24 @@
     "shared-vault"
    ],
    "observed": true
+  },
+  {
+   "date": "2026-12-28",
+   "hog_escrow": 0.0,
+   "hog_shared_vault": 40657.75607,
+   "hog_stamm": 683.447691,
+   "hog_total": 41341.203761,
+   "aetf_in_hog_pools": 3331.251324,
+   "aetf_usd": 2.787181,
+   "hog_usd": 0.224589,
+   "tvl_usd": 50032.61,
+   "pool_count": 4,
+   "venues": [
+    "shared-vault",
+    "stamm"
+   ],
+   "observed": true,
+   "method": "all-discovered-pools-v1"
   }
  ],
  "backfill": {
@@ -3216,5 +3234,10 @@
   "script": "cos170-tools/refresh-2026-12-29/fetch_extend.py (outside the site folder)",
   "checked": "overlap days 2026-12-20 to 2026-12-22 reproduce the stored rows exactly",
   "live_day": "The page appends the current UTC day from live pool reserves when it loads"
+ },
+ "aggregated_refresh": {
+  "method": "All discovered AETF liquidity pools; pools under $50 excluded; dollar prices weighted by liquidity.",
+  "first_date": "2026-12-28",
+  "updated_at": "2026-12-29T03:11:31+00:00"
  }
 }
